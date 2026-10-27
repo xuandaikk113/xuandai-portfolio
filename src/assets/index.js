@@ -6,6 +6,7 @@ import web from "./web.png";
 import github from "./github.png";
 import menu from "./menu.svg";
 import close from "./close.svg";
+import letterD from "./letter-d.png";
 
 // tech
 import argocd from "./tech/argocd.png";
@@ -27,6 +28,7 @@ import jenkins from "./tech/jenkins.png";
 import jupyter from "./tech/jupyter.png";
 import k8s from "./tech/k8s.png";
 import langchain from "./tech/langchain.png";
+import langgraph from "./tech/langgraph.png";
 import linux from "./tech/linux.png";
 import mongodb from "./tech/mongodb.png";
 import nestjs from "./tech/nestjs.png";
@@ -48,30 +50,46 @@ import tensorrt from "./tech/tensorrt.png";
 import threejs from "./tech/threejs.svg";
 import typescript from "./tech/typescript.png";
 import ultralytics from "./tech/ultralytics.png";
+import vllm from "./tech/vllm.png";
+import fastapi from "./tech/fastapi.png";
+import qdrant from "./tech/qdrant.png";
+import mlflow from "./tech/mlflow.png";
+import gradio from "./tech/gradio.png";
+import paddlepaddle from "./tech/paddlepaddle.png";
+import celery from "./tech/celery.png";
 
+// company
 import meta from "./company/meta.png";
 import shopify from "./company/shopify.png";
 import starbucks from "./company/starbucks.png";
 import tesla from "./company/tesla.png";
-
-import carrent from "./carrent.png";
-import jobit from "./jobit.png";
-import tripguide from "./tripguide.png";
-import anpr from "./anpr.png";
-import cbp from "./cbp.jpg";
-import data from "./data.jpg";
-import face from "./face.png";
-import faqchatbot from "./faqchatbot.png";
-import pose from "./pose.png";
-import ppe from "./ppe.jpg";
-
-import letterD from "./letter-d.png";
 import thaco from "./company/thaco.jpg";
 import techvify from "./company/techvify.png";
 
-import certificate from "./certificate.png";
-import toeic from "./toeic.png";
-import n4 from "./n4.png";
+// projects
+import carrent from "./projects/carrent.png";
+import jobit from "./projects/jobit.png";
+import tripguide from "./projects/tripguide.png";
+import anpr from "./projects/anpr.png";
+import cbp from "./projects/cbp.jpg";
+import data from "./projects/data.jpg";
+import face from "./projects/face.png";
+import faqchatbot from "./projects/faqchatbot.png";
+import pose from "./projects/pose.png";
+import ppe from "./projects/ppe.jpg";
+import dealHealth from "./projects/deal_heath.png";
+import knowledgeSearch from "./projects/knowledge_search.png";
+import ragChatbot from "./projects/rag_based_chatbot_platform.png";
+import rockSegmentation from "./projects/rock_segmentation.png";
+import smartMath from "./projects/smart_math.png";
+import toolsDetection from "./projects/tools_detection.png";
+
+// certificates
+import certificate from "./certificates/certificate.png";
+import toeic from "./certificates/toeic.png";
+import n4 from "./certificates/n4.png";
+import claude101 from "./certificates/claude101.png";
+import claudecode101 from "./certificates/claudecode101.png";
 
 export {
   logo,
@@ -82,6 +100,7 @@ export {
   github,
   menu,
   close,
+  letterD,
   css,
   docker,
   figma,
@@ -111,10 +130,17 @@ export {
   faqchatbot,
   pose,
   ppe,
-  letterD,
+  dealHealth,
+  knowledgeSearch,
+  ragChatbot,
+  rockSegmentation,
+  smartMath,
+  toolsDetection,
   certificate,
   toeic,
   n4,
+  claude101,
+  claudecode101,
   argocd,
   aws,
   django,
@@ -128,6 +154,7 @@ export {
   jupyter,
   k8s,
   langchain,
+  langgraph,
   linux,
   nestjs,
   nginx,
@@ -141,5 +168,12 @@ export {
   rasa,
   tensorflow,
   tensorrt,
-  ultralytics
+  ultralytics,
+  vllm,
+  fastapi,
+  qdrant,
+  mlflow,
+  gradio,
+  paddlepaddle,
+  celery,
 };

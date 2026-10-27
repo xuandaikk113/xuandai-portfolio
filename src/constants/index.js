@@ -13,22 +13,36 @@ import {
     rasa,
     tensorrt,
     langchain,
+    langgraph,
     ollama,
+    vllm,
     postgres,
+    qdrant,
+    celery,
     git,
     linux,
     docker,
     jenkins,
     aws,
+    fastapi,
+    mlflow,
+    gradio,
+    paddlepaddle,
     thaco,
     techvify,
     anpr,
     cbp,
     face,
-    certificate,
     toeic,
+    claude101,
+    claudecode101,
+    dealHealth,
+    smartMath,
+    knowledgeSearch,
+    toolsDetection,
+    rockSegmentation,
+    ragChatbot,
 } from "../assets";
-import placeholder from "../assets/placeholder.svg";
 import sts from "../assets/company/sts.png";
 
 export const navLinks = [
@@ -116,19 +130,51 @@ const technologies = [
         name: "TensorRT",
         icon: tensorrt,
     },
+    {
+        name: "MLflow",
+        icon: mlflow,
+    },
+    {
+        name: "PaddleOCR",
+        icon: paddlepaddle,
+    },
+    {
+        name: "Gradio",
+        icon: gradio,
+    },
     // GenAI / LLMOps
     {
         name: "LangChain",
         icon: langchain,
     },
     {
+        name: "LangGraph",
+        icon: langgraph,
+    },
+    {
         name: "Ollama",
         icon: ollama,
     },
-    // Data
+    {
+        name: "vLLM",
+        icon: vllm,
+    },
+    // Backend / Data
+    {
+        name: "FastAPI",
+        icon: fastapi,
+    },
     {
         name: "Postgres",
         icon: postgres,
+    },
+    {
+        name: "Qdrant",
+        icon: qdrant,
+    },
+    {
+        name: "Celery",
+        icon: celery,
     },
     // DevOps / Infra
     {
@@ -201,8 +247,8 @@ const experiences = [
             "Architected enterprise-grade Generative AI systems: agentic multi-agent platforms (LangChain / LangGraph), RAG-free deterministic context pipelines, and Text2SQL hybrid retrieval.",
             "Optimized large-scale model deployment for production — AWQ quantization and vLLM self-hosting, cutting VRAM footprint ~40% for high-concurrency serving.",
             "Engineered data-intelligence pipelines: structure-aware document parsing (Docling), OCR (PaddleOCR/Tesseract), semantic chunking, and deduplication for knowledge-base ingestion.",
-            "Delivered real-time industrial computer vision systems (rock fragmentation sizing, tool inventory monitoring) on NVIDIA Jetson with full MLOps lifecycle (MLflow, Label Studio).",
-            "Built observability and guardrail stacks — Langfuse tracing, PII redaction (Presidio), content moderation, and cost/credit controls.",
+            "Delivered real-time industrial computer vision systems with full MLOps lifecycle (MLflow, Label Studio).",
+            "Built observability and guardrail stacks — Langfuse tracing, PII redaction, content moderation, and cost/credit controls.",
         ],
         projects: [
             "Unified Enterprise Agentic Platform for Sales Opportunity Optimization",
@@ -222,12 +268,12 @@ const certificates = [
     {
         name: "Claude 101",
         description: "Anthropic — Claude fundamentals",
-        image: certificate,
+        image: claude101,
     },
     {
         name: "Claude Code 101",
         description: "Anthropic — Claude Code fundamentals",
-        image: certificate,
+        image: claudecode101,
     },
 ];
 
@@ -251,7 +297,7 @@ const projects = [
             { name: "langfuse", color: "blue-text-gradient" },
             { name: "aws", color: "green-text-gradient" },
         ],
-        image: placeholder,
+        image: dealHealth,
         source_code_link: "https://github.com/",
     },
     {
@@ -272,7 +318,7 @@ const projects = [
             { name: "supabase", color: "white-text-gradient" },
             { name: "langfuse", color: "blue-text-gradient" },
         ],
-        image: placeholder,
+        image: smartMath,
         source_code_link: "https://github.com/",
     },
     {
@@ -294,7 +340,7 @@ const projects = [
             { name: "paddleocr", color: "blue-text-gradient" },
             { name: "docling", color: "green-text-gradient" },
         ],
-        image: placeholder,
+        image: knowledgeSearch,
         source_code_link: "https://github.com/",
     },
     {
@@ -316,7 +362,7 @@ const projects = [
             { name: "tensorrt", color: "blue-text-gradient" },
             { name: "aws", color: "green-text-gradient" },
         ],
-        image: placeholder,
+        image: toolsDetection,
         source_code_link: "https://github.com/",
     },
     {
@@ -337,7 +383,7 @@ const projects = [
             { name: "jetson", color: "white-text-gradient" },
             { name: "lorawan", color: "blue-text-gradient" },
         ],
-        image: placeholder,
+        image: rockSegmentation,
         source_code_link: "https://github.com/",
     },
     {
@@ -358,7 +404,7 @@ const projects = [
             { name: "fastapi", color: "white-text-gradient" },
             { name: "postgres", color: "blue-text-gradient" },
         ],
-        image: placeholder,
+        image: ragChatbot,
         source_code_link: "https://github.com/",
     },
     {
