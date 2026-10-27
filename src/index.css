@@ -226,13 +226,14 @@
   inherits: false;
 }
 
-.project-card {
+.glow-card {
   position: relative;
-  border-radius: 1rem; /* matches the card's rounded-2xl */
+  /* border-radius comes from the element's own rounded-* class and is
+     inherited by the pseudo-elements below */
 }
 
 /* soft halo that spills outside the card edge */
-.project-card::before {
+.glow-card::before {
   content: "";
   position: absolute;
   inset: -3px;
@@ -254,7 +255,7 @@
 }
 
 /* crisp point of light running along the exact border */
-.project-card::after {
+.glow-card::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -280,8 +281,8 @@
   pointer-events: none;
 }
 
-.project-card:hover::before,
-.project-card:hover::after {
+.glow-card:hover::before,
+.glow-card:hover::after {
   opacity: 1;
   animation: card-light-orbit 3.5s linear infinite;
 }

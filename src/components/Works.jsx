@@ -20,7 +20,7 @@ const ProjectCard = ({
       variants={fadeIn("up", "spring", 0.2, 1)}
       initial="hidden"
       whileInView="show"
-      className="project-card"
+      className="glow-card rounded-2xl"
       // viewport={{ once: true, amount: 0.2 }}
     >
       <div className="relative z-[1] bg-tertiary p-5 rounded-2xl sm:w-[360px] w-full">
@@ -28,6 +28,8 @@ const ProjectCard = ({
           <img
             src={image}
             alt="project_image"
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover rounded-2xl"
           />
 

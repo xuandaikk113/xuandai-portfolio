@@ -16,7 +16,7 @@ const Hero = () => {
             Hi, I'm <span className="text-[#915eff]">Xuan Dai</span>
           </h1>
           <p className={`${styles.heroSubText} mt-5 text-white-100`}>
-            AI Software Engineer specializing in Generative AI, agentic
+            An AI Software Engineer specializing in Generative AI, agentic
             multi-agent systems, and Computer Vision. I architect end-to-end AI
             pipelines and optimize model deployment for production. With strong
             English communication, I lead teams effectively and adapt quickly to

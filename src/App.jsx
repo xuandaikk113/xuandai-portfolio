@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { BrowserRouter } from "react-router-dom";
 import {
   About,
@@ -8,9 +9,10 @@ import {
   Navbar,
   Tech,
   Works,
-  StarsCanvas,
   Education,
 } from "./components";
+
+const StarsCanvas = lazy(() => import("./components/canvas/Stars"));
 
 const App = () => {
   return (
@@ -28,8 +30,13 @@ const App = () => {
         <Certificates />
         <div className="relative z-0">
           <Contact />
-          <StarsCanvas />
+          <Suspense fallback={null}>
+            <StarsCanvas />
+          </Suspense>
         </div>
+        <footer className="relative z-10 py-6 text-center text-secondary text-[14px]">
+          Updated at 27 Oct 2026
+        </footer>
       </div>
     </BrowserRouter>
   );
