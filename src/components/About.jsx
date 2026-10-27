@@ -39,14 +39,16 @@ const About = () => {
         variants={fadeIn("", "", 0.1, 1)}
         className="mt-4 text-secondary text-[17px] max-w-3xl leading-[30px]"
       >
-        I am a dedicated Software Engineer with a passion for continuous
-        learning and modern technologies. Since starting my career in 2022, I
-        have gained extensive experience across various business domains and
-        roles. I am particularly enthusiastic about developing applications that
-        integrate cutting-edge technologies like Artificial Intelligence (AI),
-        Internet of Things (IoT), Chatbot Development, ... My diverse background
-        enables me to design and implement robust, scalable solutions that
-        deliver meaningful value to users.
+        I am a dedicated AI Software Engineer with 5 years of experience
+        designing and building robust, scalable intelligent systems. My
+        background spans both Generative AI and Computer Vision — architecting
+        end-to-end AI pipelines, optimizing large-scale model deployment for
+        production, and engineering autonomous multi-agent (agentic) workflows
+        with resilient task planning, state management, and tool integration. I
+        also build complex data-processing systems that unlock enterprise
+        insights, and I bring full professional English proficiency to global,
+        collaborative teams — committed to delivering tangible business value
+        through innovative AI solutions.
       </motion.p>
       <div className="mt-20 flex flex-wrap gap-10">
         {services.map((service, index) => (

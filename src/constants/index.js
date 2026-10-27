@@ -1,69 +1,35 @@
-import { desc } from "framer-motion/client";
 import {
     mobile,
     backend,
     creator,
     web,
     javascript,
-    typescript,
-    html,
-    css,
-    reactjs,
-    redux,
-    tailwind,
-    nodejs,
-    mongodb,
-    git,
-    figma,
-    docker,
-    meta,
-    starbucks,
-    tesla,
-    shopify,
-    thaco,
-    techvify,
-    carrent,
-    jobit,
-    tripguide,
-    anpr,
-    cbp,
-    data,
-    face,
-    faqchatbot,
-    pose,
-    ppe,
-    threejs,
-    certificate,
-    argocd,
-    aws,
-    django,
-    djangorest,
-    dockerswarm,
-    githubcopilot,
-    gpt,
-    graphql,
-    helmchart,
-    jenkins,
-    jupyter,
-    k8s,
-    langchain,
-    linux,
-    nestjs,
-    nginx,
-    numpy,
-    ollama,
-    opencv,
-    pandas,
-    postgres,
     python,
     pytorch,
-    rasa,
-    tensorflow,
-    tensorrt,
+    opencv,
     ultralytics,
+    numpy,
+    pandas,
+    rasa,
+    tensorrt,
+    langchain,
+    ollama,
+    postgres,
+    git,
+    linux,
+    docker,
+    jenkins,
+    aws,
+    thaco,
+    techvify,
+    anpr,
+    cbp,
+    face,
+    certificate,
     toeic,
-    n4
 } from "../assets";
+import placeholder from "../assets/placeholder.svg";
+import sts from "../assets/company/sts.png";
 
 export const navLinks = [
     {
@@ -94,20 +60,20 @@ export const navLinks = [
 
 const services = [
     {
-        title: "AI Engineer",
+        title: "Generative AI / LLMOps",
         icon: mobile,
     },
     {
-        title: "Backend Developer",
-        icon: backend,
-    },
-    {
-        title: "Devops Engineer",
+        title: "Computer Vision",
         icon: creator,
     },
     {
-        title: "Projects Manager",
+        title: "Agentic Systems",
         icon: web,
+    },
+    {
+        title: "MLOps / Deployment",
+        icon: backend,
     },
 ];
 
@@ -118,38 +84,13 @@ const technologies = [
         icon: python,
     },
     {
-        name: "TypeScript",
-        icon: typescript,
+        name: "JavaScript",
+        icon: javascript,
     },
-    {
-        name: "Node JS",
-        icon: nodejs,
-    },
-    // Backend
-    {
-        name: "Django REST",
-        icon: djangorest,
-    },
-    {
-        name: "NestJS",
-        icon: nestjs,
-    },
-    {
-        name: "GraphQL",
-        icon: graphql,
-    },
-    {
-        name: "Postgres",
-        icon: postgres,
-    },
-    // AI
+    // AI / ML
     {
         name: "PyTorch",
         icon: pytorch,
-    },
-    {
-        name: "TensorFlow",
-        icon: tensorflow,
     },
     {
         name: "OpenCV",
@@ -175,6 +116,7 @@ const technologies = [
         name: "TensorRT",
         icon: tensorrt,
     },
+    // GenAI / LLMOps
     {
         name: "LangChain",
         icon: langchain,
@@ -183,8 +125,12 @@ const technologies = [
         name: "Ollama",
         icon: ollama,
     },
-
-    // DevOps
+    // Data
+    {
+        name: "Postgres",
+        icon: postgres,
+    },
+    // DevOps / Infra
     {
         name: "git",
         icon: git,
@@ -198,75 +144,72 @@ const technologies = [
         icon: docker,
     },
     {
-        name: "Kubernetes",
-        icon: k8s,
-    },
-    {
-        name: "Helm Chart",
-        icon: helmchart,
-    },
-    {
         name: "Jenkins",
         icon: jenkins,
     },
     {
-        name: "ArgoCD",
-        icon: argocd,
-    },
-    {
         name: "AWS",
         icon: aws,
-    },
-    {
-        name: "Jupyter",
-        icon: jupyter,
-    },
-    {
-        name: "Nginx",
-        icon: nginx,
-    },
-    // AI Dev Tools
-    {
-        name: "GitHub Copilot",
-        icon: githubcopilot,
-    },
-    {
-        name: "GPT-3",
-        icon: gpt,
     },
 ];
 
 const experiences = [
     {
         title: "AI Engineer (Team Leader)",
-        company_name: "R&D Center THACO INDUSTRIES",
+        company_name: "R&D Center, THACO INDUSTRIES",
         icon: thaco,
         iconBg: "#383E56",
         date: "June 2022 - June 2024",
         points: [
-            "Researching and developing AI-based solutions for the automotive and manufacturing industry, including techniques such as object detection, image classification, and natural language processing.",
-            "Developing and maintaining web applications, desktop applications, ... using Python, Django, and other related technologies.",
-            "Developing chatbots for customer service and sales support. Using Rasa, LangChain, Ollama, and other related technologies.",
-            "Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.",
-            "Implementing CICD pipelines and ensuring high availability and scalability of applications. Using Docker, Kubernetes, Jenkins, ArgoCD and other related technologies.",
-            "Compiling instructional documents and providing training to new team members.",
-            "Supervised and mentored a team of 3 junior developers.",
+            "Researched and developed AI solutions for the automotive and manufacturing industry: object detection, instance segmentation, and facial recognition for industrial use cases.",
+            "Built and deployed real-time computer vision pipelines on edge/embedded devices (NVIDIA Jetson) optimized with NVIDIA TensorRT.",
+            "Developed self-service NLP chatbot platforms for customer care and sales using Rasa, Ollama, and RAG.",
+            "Implemented CI/CD pipelines (Jenkins + ArgoCD + Kubernetes) and monitoring to ensure high availability and scalability.",
+            "Supervised and mentored a team of 3 junior engineers; authored technical documentation and onboarding guides.",
         ],
-        projects: ["Auto-Parking System", "Human Gestures Recognition Program", "Employee Identification System", "Chatbot Platform System"]
+        projects: [
+            "High-Accuracy Facial Recognition Attendance System",
+            "Automatic-Parking System (ALPR)",
+            "Enterprise Self-Service NLP Chatbot Platform",
+        ],
     },
     {
-        title: "Software Engineer",
+        title: "AI Engineer",
         company_name: "Techvify Software Danang",
         icon: techvify,
         iconBg: "#E6DEDD",
-        date: "June 2024 - Present",
+        date: "June 2024 - December 2025",
         points: [
             "Developing ai-based programs for company's clients, including object detection, image classification, and natural language processing.",
             "Developing APIs for web applications, mobile applications, ... using NodeJS, NestJS, GraphQL, MongoDB and other related technologies.",
             "Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.",
             "Participating in code reviews and providing constructive feedback to other developers.",
         ],
-        projects: ["Personal Protective Equipment (PPE) Recognition Program", "Reporters Tracking Program", "CapCorp’s FAQ Chatbot Program"]
+        projects: [
+            "Personal Protective Equipment (PPE) Recognition Program",
+            "Real-Time Industrial Rock Fragment Size Analysis System",
+            "Multi-Tenant RAG-Powered Marketing Chatbot Platform",
+        ],
+    },
+    {
+        title: "AI Engineer",
+        company_name: "Saigon Technology (STS)",
+        icon: sts,
+        iconBg: "#E6DEDD",
+        date: "December 2025 - Present",
+        points: [
+            "Architected enterprise-grade Generative AI systems: agentic multi-agent platforms (LangChain / LangGraph), RAG-free deterministic context pipelines, and Text2SQL hybrid retrieval.",
+            "Optimized large-scale model deployment for production — AWQ quantization and vLLM self-hosting, cutting VRAM footprint ~40% for high-concurrency serving.",
+            "Engineered data-intelligence pipelines: structure-aware document parsing (Docling), OCR (PaddleOCR/Tesseract), semantic chunking, and deduplication for knowledge-base ingestion.",
+            "Delivered real-time industrial computer vision systems (rock fragmentation sizing, tool inventory monitoring) on NVIDIA Jetson with full MLOps lifecycle (MLflow, Label Studio).",
+            "Built observability and guardrail stacks — Langfuse tracing, PII redaction (Presidio), content moderation, and cost/credit controls.",
+        ],
+        projects: [
+            "Unified Enterprise Agentic Platform for Sales Opportunity Optimization",
+            "Handwritten Mathematical OCR & Automated Grading Engine",
+            "Unified Enterprise AI Search & Knowledge Discovery",
+            "AI-Powered Tool Inventory Monitoring System",
+        ],
     },
 ];
 
@@ -277,282 +220,209 @@ const certificates = [
         image: toeic,
     },
     {
-        name: "JLPT Certificate",
-        description: "Level: N4",
-        image: n4,
+        name: "Claude 101",
+        description: "Anthropic — Claude fundamentals",
+        image: certificate,
+    },
+    {
+        name: "Claude Code 101",
+        description: "Anthropic — Claude Code fundamentals",
+        image: certificate,
     },
 ];
 
 const projects = [
     {
-        name: "Auto-Parking System",
+        name: "Unified Enterprise Agentic Platform for Sales",
         description:
-            "The system automatically recognizes and classifies employee vehicle license plates, automatically opens the security fence and displays the results on the display screen while simultaneously playing sounds to notify entry and exit events.",
+            "An enterprise agentic AI platform that turns a sales opportunity's CRM data and attached documents into grounded, fully-citeable sales intelligence. Multiple specialized LLM agents (\"rooms\") run over a single deal's dossier — every claim traceable back to its source, with no ungrounded generation.",
         reposibility: [
-            "Design system flow and architecture",
-            "Implement object detection, object classification via RTSP cameras",
-            "Collecting data and train alpha-numeric characters recognition model",
-            "Optimize DL model performance",
-            "Integrate with backend APIs",
-            "Packaging and deploy"
+            "Designed the end-to-end agentic architecture: four role-specialized conversational rooms streamed over SSE from one deterministically-built deal dossier",
+            "Built a RAG-free deterministic context pipeline with per-fact citations to eliminate hallucination risk",
+            "Engineered a structure-aware ingestion service (parsing, chunking, citation/ledger generation) for lossless document understanding",
+            "Implemented the guardrail & observability stack: PII anonymization, moderation, credit-limit enforcement, and Langfuse tracing",
         ],
         tags: [
-            {
-                name: "python",
-                color: "blue-text-gradient",
-            },
-            {
-                name: "opencv",
-                color: "green-text-gradient",
-            },
-            {
-                name: "ultralytics",
-                color: "pink-text-gradient",
-            },
-            {
-                name: "linux",
-                color: "orange-text-gradient",
-            },
-            {
-                name: "docker",
-                color: "white-text-gradient",
-            },
+            { name: "python", color: "blue-text-gradient" },
+            { name: "langgraph", color: "green-text-gradient" },
+            { name: "fastapi", color: "pink-text-gradient" },
+            { name: "docling", color: "orange-text-gradient" },
+            { name: "pgvector", color: "white-text-gradient" },
+            { name: "langfuse", color: "blue-text-gradient" },
+            { name: "aws", color: "green-text-gradient" },
         ],
-        image: anpr,
+        image: placeholder,
         source_code_link: "https://github.com/",
     },
     {
-        name: "Human Gestures Recognition Program",
+        name: "Handwritten Math OCR & Grading Engine",
         description:
-            "The program detects humans and recognizes interactive actions to signal the giant robot to interact back. The robot has the role of promoting the brand and introducing advertisements on the large screen in the eye area.",
+            "An end-to-end automated grading engine that reads students' handwritten mathematics answers directly from page images and marks them against the rubric. A vision-language model transcribes and awards marks in one pass; a deterministic layer arbitrates the governing error type and computes the final result, with per-step bounding boxes for annotation.",
         reposibility: [
-            "Design system flow and architecture",
-            "Implement human detection via RTSP cameras in real-time",
-            "Collecting data and train human gesture recognition model",
-            "Optimize DL model performance",
-            "Integrate with main controlling program via MQTT",
-            "Integrate with backend APIs",
-            "Packaging and deploy"
+            "Architected a two-call grading pipeline (vision grade → text-only error classification) backed by a deterministic arbitration layer",
+            "Reduced inference cost & latency via content-hash cache, prompt-prefix caching, image downscaling, and OpenAI Batch API (50% discount)",
+            "Engineered step-level localization to ground each graded step to a bounding box on the handwritten page",
+            "Built a multi-layer evaluation framework: ground-truth audits and LLM-as-judge A/B regression across prompt versions",
         ],
         tags: [
-            {
-                name: "python",
-                color: "blue-text-gradient",
-            },
-            {
-                name: "opencv",
-                color: "green-text-gradient",
-            },
-            {
-                name: "ultralytics",
-                color: "pink-text-gradient",
-            },
-            {
-                name: "linux",
-                color: "orange-text-gradient",
-            },
-            {
-                name: "docker",
-                color: "white-text-gradient",
-            },
+            { name: "python", color: "blue-text-gradient" },
+            { name: "agno", color: "green-text-gradient" },
+            { name: "fastapi", color: "pink-text-gradient" },
+            { name: "vision-llm", color: "orange-text-gradient" },
+            { name: "supabase", color: "white-text-gradient" },
+            { name: "langfuse", color: "blue-text-gradient" },
         ],
-        image: pose,
+        image: placeholder,
         source_code_link: "https://github.com/",
     },
     {
-        name: "Employee Identification System",
+        name: "Unified Enterprise AI Search & Knowledge Discovery",
         description:
-            "The system automatically recognizes employees' faces with high accuracy, records office entry and exit events, and saves history for timekeeping purposes. The system is capable of simultaneously recognizing multiple faces at near real-time speed and does not require employees to look directly at the camera.",
+            "An enterprise unified search platform for multi-modal querying across structured relational databases and massive unstructured datasets (PDFs, Office docs, images). A natural-language interface over advanced LLMs delivers high-accuracy, low-latency internal knowledge discovery.",
         reposibility: [
-            "Design system flow and architecture",
-            "Implement face detection via RTSP cameras in real-time",
-            "Propose face vector encoding model",
-            "Optimize DL model performance",
-            "Integrate with backend APIs",
-            "Packaging and deploy"
+            "Architected a hybrid retrieval engine routing queries between Text2SQL (structured) and semantic search (unstructured)",
+            "Reduced VRAM footprint by 40% while maximizing throughput via AWQ quantization and optimized vLLM deployment",
+            "Engineered a multi-stage ingestion pipeline with automated OCR, semantic parsing, and deduplication",
+            "Implemented a rigorous evaluation framework with SQL-based verification and Langfuse metrics",
         ],
         tags: [
-            {
-                name: "python",
-                color: "blue-text-gradient",
-            },
-            {
-                name: "opencv",
-                color: "green-text-gradient",
-            },
-            {
-                name: "ultralytics",
-                color: "orange-text-gradient",
-            },
-            {
-                name: "arcface",
-                color: "pink-text-gradient",
-            },
-            {
-                name: "faiss",
-                color: "blue-text-gradient",
-            },
-            {
-                name: "linux",
-                color: "orange-text-gradient",
-            },
-            {
-                name: "docker",
-                color: "white-text-gradient",
-            },
+            { name: "python", color: "blue-text-gradient" },
+            { name: "vllm", color: "green-text-gradient" },
+            { name: "langgraph", color: "pink-text-gradient" },
+            { name: "text2sql", color: "orange-text-gradient" },
+            { name: "qdrant", color: "white-text-gradient" },
+            { name: "paddleocr", color: "blue-text-gradient" },
+            { name: "docling", color: "green-text-gradient" },
         ],
-        image: face,
+        image: placeholder,
         source_code_link: "https://github.com/",
     },
     {
-        name: "Chatbot Platform System",
+        name: "AI-Powered Tool Inventory Monitoring System",
         description:
-            "The system allows marketing departments as well as the company's retail stores to access and create their own chatbots to support customer care and sales. It is deployed with high availability and can be expanded according to usage needs.",
+            "An intelligent computer-vision solution for automated inventory tracking of industrial tool drawers. Instance segmentation and object detection identify missing or misplaced tools in real-time from captured images, ensuring operational safety and tool accountability across manufacturing facilities.",
         reposibility: [
-            "Design system flow and architecture",
-            "Develop backend APIs",
-            "Develop a demo chatbot",
-            "CICD implement",
-            "Logging and monitoring",
-            "Packaging and deploy"
+            "Achieved 95%+ detection/segmentation accuracy via a multi-model ensemble robust to challenging lighting",
+            "Reduced manual tool-auditing time by 85% with an automated real-time inference pipeline and visual feedback",
+            "Established a full MLOps pipeline: annotation, experiment tracking, and version control",
+            "Built a synthetic-data generation framework (3x more samples) to overcome small-dataset constraints",
         ],
         tags: [
-            {
-                name: "python",
-                color: "blue-text-gradient",
-            },
-            {
-                name: "rasa",
-                color: "green-text-gradient",
-            },
-            {
-                name: "ollama",
-                color: "orange-text-gradient",
-            },
-            {
-                name: "langchain",
-                color: "pink-text-gradient",
-            },
-            {
-                name: "kubernetes",
-                color: "blue-text-gradient",
-            },
-            {
-                name: "jenkins",
-                color: "orange-text-gradient",
-            },
-            {
-                name: "argocd",
-                color: "white-text-gradient",
-            },
+            { name: "python", color: "blue-text-gradient" },
+            { name: "ultralytics", color: "green-text-gradient" },
+            { name: "sam", color: "pink-text-gradient" },
+            { name: "groundingdino", color: "orange-text-gradient" },
+            { name: "mlflow", color: "white-text-gradient" },
+            { name: "tensorrt", color: "blue-text-gradient" },
+            { name: "aws", color: "green-text-gradient" },
+        ],
+        image: placeholder,
+        source_code_link: "https://github.com/",
+    },
+    {
+        name: "Real-Time Rock Fragment Size Analysis",
+        description:
+            "A real-time AI solution for analyzing rock fragment sizes from live video streams. The system detects when material is being transported, segments individual rocks, and computes real-world dimensions to flag oversized fragments — alerting operators of anomalies instantly.",
+        reposibility: [
+            "Developed the pipeline combining instance segmentation with perspective-transformation/calibration for accurate size calculation",
+            "Achieved 90% accuracy classifying fragment sizes and detecting oversized anomalies",
+            "Integrated the detection app with an ESP32 microcontroller via Bluetooth to trigger physical indicator lights",
+            "Engineered remote monitoring via a LoRaWAN logging mechanism and comprehensive MLOps logging",
+        ],
+        tags: [
+            { name: "python", color: "blue-text-gradient" },
+            { name: "ultralytics", color: "green-text-gradient" },
+            { name: "tensorrt", color: "pink-text-gradient" },
+            { name: "opencv", color: "orange-text-gradient" },
+            { name: "jetson", color: "white-text-gradient" },
+            { name: "lorawan", color: "blue-text-gradient" },
+        ],
+        image: placeholder,
+        source_code_link: "https://github.com/",
+    },
+    {
+        name: "Multi-Tenant RAG Marketing Chatbot Platform",
+        description:
+            "An enterprise conversational-AI platform (a sub-module of a larger marketing campaign system) enabling businesses to rapidly deploy custom marketing chatbots. A Retrieval-Augmented Generation architecture grounds responses in proprietary knowledge bases, with secure data isolation across multiple tenants.",
+        reposibility: [
+            "Architected an end-to-end RAG pipeline integrating LLMs with vector databases and proprietary knowledge bases",
+            "Maintained 99.5% uptime and strict data isolation across simultaneous tenant instances",
+            "Improved response accuracy 40% and reduced hallucination 65% via vector search + LLM reasoning",
+            "Engineered RESTful APIs for conversation/session management and external marketing webhook integrations",
+        ],
+        tags: [
+            { name: "python", color: "blue-text-gradient" },
+            { name: "langchain", color: "green-text-gradient" },
+            { name: "ollama", color: "pink-text-gradient" },
+            { name: "qdrant", color: "orange-text-gradient" },
+            { name: "fastapi", color: "white-text-gradient" },
+            { name: "postgres", color: "blue-text-gradient" },
+        ],
+        image: placeholder,
+        source_code_link: "https://github.com/",
+    },
+    {
+        name: "Enterprise Self-Service NLP Chatbot Platform",
+        description:
+            "A high-availability self-service platform enabling Marketing and Retail departments to independently create and deploy custom NLP chatbots to enhance customer care and sales operations.",
+        reposibility: [
+            "Architected the microservices platform for high availability, horizontal/vertical scaling, and multi-tenancy",
+            "Developed core backend APIs for chatbot creation, integration, and deployment with Django REST Framework",
+            "Implemented the CI/CD pipeline (Jenkins + ArgoCD + Kubernetes) and logging/monitoring",
+            "Designed the NLP model foundation for rapid demo and production chatbot development",
+        ],
+        tags: [
+            { name: "python", color: "blue-text-gradient" },
+            { name: "rasa", color: "green-text-gradient" },
+            { name: "ollama", color: "pink-text-gradient" },
+            { name: "rag", color: "orange-text-gradient" },
+            { name: "kubernetes", color: "white-text-gradient" },
+            { name: "jenkins", color: "blue-text-gradient" },
+            { name: "argocd", color: "green-text-gradient" },
         ],
         image: cbp,
         source_code_link: "https://github.com/",
     },
     {
-        name: "Personal Protective Equipment (PPE) Recognition Program",
+        name: "Automatic-Parking System (ALPR)",
         description:
-            "The program is deployed on a mobile application, capable of identifying and detecting protective equipment of construction workers and issuing warnings when it detects a lack of necessary protective equipment.",
+            "A real-time system that automatically identifies employee vehicle license plates (ALPR), controls the security fence, and provides simultaneous audio/visual notification of entry and exit events.",
         reposibility: [
-            "Prepare data and train PPE detection model",
-            "Implement object detection via mobile device camera in real-time",
-            "Optimize DL model performance",
-            "Packaging and deploy"
+            "Designed the full system architecture integrating RTSP video feeds with backend access-control APIs",
+            "Developed custom deep-learning models for vehicle/plate detection and character recognition",
+            "Achieved 97.5% plate-recognition accuracy under varying lighting and weather",
+            "Optimized the model for low-latency (<150ms) inference on NVIDIA Jetson for instant barrier operation",
         ],
         tags: [
-            {
-                name: "python",
-                color: "blue-text-gradient",
-            },
-            {
-                name: "flutter",
-                color: "green-text-gradient",
-            },
-            {
-                name: "tensorflow-lite",
-                color: "orange-text-gradient",
-            },
-            {
-                name: "ultralytics",
-                color: "pink-text-gradient",
-            },
+            { name: "python", color: "blue-text-gradient" },
+            { name: "ultralytics", color: "green-text-gradient" },
+            { name: "tensorrt", color: "pink-text-gradient" },
+            { name: "opencv", color: "orange-text-gradient" },
+            { name: "jetson", color: "white-text-gradient" },
+            { name: "docker", color: "blue-text-gradient" },
         ],
-        image: ppe,
+        image: anpr,
         source_code_link: "https://github.com/",
     },
     {
-        name: "Reporters Tracking Program",
+        name: "Facial Recognition Attendance System",
         description:
-            "The program is capable of reading report files (online and offline) of teams in the company, performing analysis, statistics and displaying data in the form of tables and charts. Focuses mainly on data processing and analysis.",
+            "A high-accuracy system for automated employee timekeeping, capable of simultaneous real-time facial recognition for multiple users without requiring direct camera focus. It records entry/exit events and logs history for workforce management.",
         reposibility: [
-            "Implement data processing and data analysis follow requirement metrics",
-            "Develop backend APIs",
-            "Develop frontend UI",
-            "Packaging and deploy"
+            "Architected the large-scale solution integrating real-time RTSP streams with the timekeeping backend",
+            "Implemented a robust face-detection pipeline with a state-of-the-art ArcFace vector-encoding model",
+            "Achieved 99% recognition accuracy and processed multiple users simultaneously in real-time",
+            "Ensured data security and privacy compliance when integrating with HR APIs and historical storage",
         ],
         tags: [
-            {
-                name: "python",
-                color: "blue-text-gradient",
-            },
-            {
-                name: "pandas",
-                color: "green-text-gradient",
-            },
-            {
-                name: "streamlit",
-                color: "orange-text-gradient",
-            },
-            {
-                name: "docker",
-                color: "pink-text-gradient",
-            },
+            { name: "python", color: "blue-text-gradient" },
+            { name: "ultralytics", color: "green-text-gradient" },
+            { name: "arcface", color: "pink-text-gradient" },
+            { name: "faiss", color: "orange-text-gradient" },
+            { name: "tensorrt", color: "white-text-gradient" },
+            { name: "jetson", color: "blue-text-gradient" },
         ],
-        image: data,
-        source_code_link: "https://github.com/",
-    },
-    {
-        name: "CapCorp’s FAQ Chatbot Program",
-        description:
-            "The program is capable of answering customers' frequently asked questions during the application usage process based on pre-set scenarios. In addition, it can also reference internal data and based on that, provide relevant information without having to retrain the model.",
-        reposibility: [
-            "Design FAQ chatbot flow",
-            "Implement RAG pipeline for input relevant documents",
-            "Develop related backend APIs",
-            "Develop others application APIs",
-            "Deploy and implement CICD",
-        ],
-        tags: [
-            {
-                name: "typescript",
-                color: "blue-text-gradient",
-            },
-            {
-                name: "nestjs",
-                color: "green-text-gradient",
-            },
-            {
-                name: "graphql",
-                color: "orange-text-gradient",
-            },
-            {
-                name: "langchain",
-                color: "blue-text-gradient",
-            },
-            {
-                name: "rag",
-                color: "green-text-gradient",
-            },
-            {
-                name: "aws",
-                color: "orange-text-gradient",
-            },
-            {
-                name: "docker",
-                color: "pink-text-gradient",
-            },
-        ],
-        image: faqchatbot,
+        image: face,
         source_code_link: "https://github.com/",
     },
 ];

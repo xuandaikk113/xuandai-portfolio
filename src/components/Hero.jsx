@@ -16,12 +16,11 @@ const Hero = () => {
             Hi, I'm <span className="text-[#915eff]">Xuan Dai</span>
           </h1>
           <p className={`${styles.heroSubText} mt-5 text-white-100`}>
-            I’m skilled in developing web and AI applications, implementing
-            DevOps practices like CI/CD, logging, and monitoring, ... With
-            strong English communication and conversational abilities, i can
-            effectively leading teams and quickly adapt to new environments. I
-            'm always eager to learn new technologies and share my knowledge in
-            meaningful ways.
+            AI Software Engineer specializing in Generative AI, agentic
+            multi-agent systems, and Computer Vision. I architect end-to-end AI
+            pipelines and optimize model deployment for production. With strong
+            English communication, I lead teams effectively and adapt quickly to
+            new environments.
             <br />
           </p>
         </div>
