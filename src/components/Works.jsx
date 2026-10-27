@@ -1,93 +1,114 @@
+import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 
 import { styles } from "../styles";
-import { github } from "../assets";
+import { close } from "../assets";
 import { SectionWrapper } from "../hoc";
 import { projects } from "../constants";
 import { fadeIn, textVariant } from "../utils/motion";
 
-const ProjectCard = ({
-  index,
-  name,
-  description,
-  reposibility,
-  tags,
-  image,
-  source_code_link,
-}) => {
+const ProjectCard = ({ index, name, description, image, onClick }) => {
   return (
     <motion.div
-      variants={fadeIn("up", "spring", 0.2, 1)}
+      variants={fadeIn("up", "spring", index * 0.1, 0.75)}
       initial="hidden"
       whileInView="show"
-      className="glow-card rounded-2xl"
-      // viewport={{ once: true, amount: 0.2 }}
+      className="glow-card rounded-2xl cursor-pointer"
+      onClick={onClick}
     >
-      <div className="relative z-[1] bg-tertiary p-5 rounded-2xl sm:w-[360px] w-full">
-        <div className="relative w-full h-[230px]">
+      <div className="relative z-[1] bg-tertiary p-5 rounded-2xl sm:w-[360px] w-full h-[460px] flex flex-col">
+        <div className="relative w-full h-[230px] shrink-0">
           <img
             src={image}
-            alt="project_image"
+            alt={name}
             loading="lazy"
             decoding="async"
             className="w-full h-full object-cover rounded-2xl"
           />
-
-          <div className="absolute inset-0 flex justify-end m-3 card-img_hover">
-            <div
-              onClick={() => window.open(source_code_link, "_blank")}
-              className="black-gradient w-10 h-10 rounded-full flex justify-center items-center cursor-pointer"
-            >
-              <img
-                src={github}
-                alt="source code"
-                className="w-1/2 h-1/2 object-contain"
-              />
-            </div>
-          </div>
         </div>
 
-        <div className="mt-5">
-          <h3 className="text-white font-bold text-[24px]">{name}</h3>
-          <p className="mt-2 text-secondary text-[14px]">{description}</p>
-        </div>
-        <hr className="my-5 border-t border-gray-600" />
-        <h5 className="text-white text-[16px] font-bold">Responsibilities:</h5>
-        <ul className="mt-5 ml-5 list-disc space-y-2">
-          {reposibility.map((point, index) => (
-            <li
-              key={`point-${index}`}
-              className="text-white-100 text-[14px] pl-1 tracking-wider"
-            >
-              {point}
-            </li>
-          ))}
-        </ul>
-        <hr className="my-5 border-t border-gray-600" />
-        <div className="mt-4 flex flex-wrap gap-2">
-          {tags.map((tag) => (
-            <p
-              key={`${name}-${tag.name}`}
-              className={`text-[14px] ${tag.color}`}
-            >
-              #{tag.name}
-            </p>
-          ))}
-        </div>
+        <h3 className="mt-5 text-white font-bold text-[24px] line-clamp-2">
+          {name}
+        </h3>
+        <p className="mt-2 text-secondary text-[14px] line-clamp-3">
+          {description}
+        </p>
+        <p className="mt-auto pt-4 text-[13px] text-white-100/70">
+          Click for details →
+        </p>
       </div>
     </motion.div>
   );
 };
 
+const ProjectModal = ({ project, dialogRef, onClose }) => (
+  <dialog
+    ref={dialogRef}
+    onClose={onClose}
+    onClick={(e) => e.target === dialogRef.current && dialogRef.current.close()}
+    className="fixed inset-0 m-auto bg-transparent backdrop:bg-black/70 backdrop:backdrop-blur-sm w-[80vw] max-w-[1100px] max-h-[85vh] overflow-y-auto"
+  >
+    {project && (
+      <div className="relative bg-tertiary rounded-2xl text-left w-full flex flex-col md:flex-row">
+        <button
+          onClick={() => dialogRef.current.close()}
+          className="absolute top-4 right-4 z-10 w-9 h-9 rounded-full black-gradient flex justify-center items-center"
+          aria-label="Close"
+        >
+          <img src={close} alt="" className="w-1/2 h-1/2 object-contain" />
+        </button>
+
+        {/* Left: image + title */}
+        <div className="md:w-[45%] shrink-0 p-6 flex flex-col">
+          <img
+            src={project.image}
+            alt={project.name}
+            className="w-full max-h-[50vh] object-contain rounded-xl bg-black-200"
+          />
+          <h3 className="mt-5 text-white font-bold text-[26px]">
+            {project.name}
+          </h3>
+        </div>
+
+        {/* Right: description + details */}
+        <div className="flex-1 p-6 md:pl-0">
+          <p className="text-secondary text-[15px]">{project.description}</p>
+
+          <hr className="my-5 border-t border-gray-600" />
+          <h5 className="text-white text-[16px] font-bold">Responsibilities:</h5>
+          <ul className="mt-3 ml-5 list-disc space-y-2">
+            {project.reposibility.map((point, i) => (
+              <li key={i} className="text-white-100 text-[14px] tracking-wider">
+                {point}
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-5 flex flex-wrap gap-2">
+            {project.tags.map((tag) => (
+              <p key={tag.name} className={`text-[14px] ${tag.color}`}>
+                #{tag.name}
+              </p>
+            ))}
+          </div>
+        </div>
+      </div>
+    )}
+  </dialog>
+);
+
 const Works = () => {
+  const dialogRef = useRef(null);
+  const [active, setActive] = useState(null);
+
+  const open = (project) => {
+    setActive(project);
+    dialogRef.current?.showModal();
+  };
+
   return (
     <>
-      <motion.div
-        variants={textVariant()}
-        initial="hidden"
-        whileInView="show"
-        // viewport={{ once: true }}
-      >
+      <motion.div variants={textVariant()} initial="hidden" whileInView="show">
         <p className={`${styles.sectionSubText} `}>Projects i have done</p>
         <h2 className={`${styles.sectionHeadText}`}>Projects.</h2>
       </motion.div>
@@ -98,7 +119,6 @@ const Works = () => {
           variants={textVariant()}
           initial="hidden"
           whileInView="show"
-          // viewport={{ once: true }}
         >
           Following projects showcases my skills and experience through
           real-world examples of my work. Each project is briefly described with
@@ -110,9 +130,20 @@ const Works = () => {
 
       <div className="mt-20 flex flex-wrap gap-7">
         {projects.map((project, index) => (
-          <ProjectCard key={`project-${index}`} index={index} {...project} />
+          <ProjectCard
+            key={`project-${index}`}
+            index={index}
+            {...project}
+            onClick={() => open(project)}
+          />
         ))}
       </div>
+
+      <ProjectModal
+        project={active}
+        dialogRef={dialogRef}
+        onClose={() => setActive(null)}
+      />
     </>
   );
 };
