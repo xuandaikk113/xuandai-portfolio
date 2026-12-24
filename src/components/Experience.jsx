@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { useInView } from "framer-motion";
 import Reveal from "./Reveal";
 import PreviewDialog from "./PreviewDialog";
@@ -13,8 +13,11 @@ import { experiences } from "../constants";
 import "react-vertical-timeline-component/style.min.css";
 
 function ExperienceEntry({ experience, index, reducedMotion, onSelect }) {
-  const heading = useRef(null);
-  const entered = useInView(heading, { margin: "-56px 0px 0px 0px", once: true });
+  const entry = useRef(null);
+  const attachEntry = useCallback((heading) => {
+    entry.current = heading?.closest(".vertical-timeline-element") ?? null;
+  }, []);
+  const entered = useInView(entry);
 
   return (
     <VerticalTimelineElement
@@ -30,7 +33,7 @@ function ExperienceEntry({ experience, index, reducedMotion, onSelect }) {
         </div>
       }
     >
-      <h3 ref={heading} className="text-xl font-bold text-white sm:text-2xl">{experience.title}</h3>
+      <h3 ref={attachEntry} className="text-xl font-bold text-white sm:text-2xl">{experience.title}</h3>
       <p className="text-secondary" style={{ margin: "0.35rem 0 0" }}>{experience.company_name}</p>
       <button
         type="button"

@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { useReducedMotion } from "../utils/motion";
 
 const viewport = { once: true, amount: 0.12 };
+const replayViewport = { once: false, amount: "some" };
 const variants = {
   hidden: ({ fromLeft }) => ({ opacity: 0, x: fromLeft ? -52 : 0, y: fromLeft ? 0 : 24 }),
   instant: { opacity: 1, x: 0, y: 0, transition: { duration: 0 } },
@@ -18,7 +19,7 @@ const variants = {
   }),
 };
 
-export default function Reveal({ as = "div", index = 0, fromLeft = false, ...props }) {
+export default function Reveal({ as = "div", index = 0, fromLeft = false, replay = false, ...props }) {
   const reducedMotion = useReducedMotion();
   const Element = motion[as];
 
@@ -29,7 +30,7 @@ export default function Reveal({ as = "div", index = 0, fromLeft = false, ...pro
       initial={reducedMotion ? false : "hidden"}
       animate={reducedMotion ? "instant" : undefined}
       whileInView={reducedMotion ? undefined : "visible"}
-      viewport={viewport}
+      viewport={replay ? replayViewport : viewport}
       {...props}
     />
   );
