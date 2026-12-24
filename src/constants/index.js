@@ -3,31 +3,6 @@ import {
     backend,
     creator,
     web,
-    javascript,
-    python,
-    pytorch,
-    opencv,
-    ultralytics,
-    numpy,
-    pandas,
-    rasa,
-    tensorrt,
-    langchain,
-    langgraph,
-    ollama,
-    vllm,
-    postgres,
-    qdrant,
-    celery,
-    git,
-    linux,
-    docker,
-    jenkins,
-    aws,
-    fastapi,
-    mlflow,
-    gradio,
-    paddlepaddle,
     thaco,
     techvify,
     anpr,
@@ -92,110 +67,36 @@ const services = [
 ];
 
 const technologies = [
-    // Languages
     {
-        name: "Python",
-        icon: python,
+        name: "Programming & Automation",
+        skills: ["Python", "JavaScript", "Bash / Shell", "Batch jobs", "Cron"],
     },
     {
-        name: "JavaScript",
-        icon: javascript,
-    },
-    // AI / ML
-    {
-        name: "PyTorch",
-        icon: pytorch,
-    },
-    {
-        name: "OpenCV",
-        icon: opencv,
+        name: "Generative AI & LLMOps",
+        skills: [
+            "LangChain", "LangGraph", "Microsoft Agent Framework", "Rasa",
+            "vLLM", "Ollama", "GGUF", "AWQ", "Text2SQL", "Prompt engineering",
+            "Langfuse",
+        ],
     },
     {
-        name: "Ultralytics",
-        icon: ultralytics,
+        name: "Data Intelligence",
+        skills: [
+            "Docling", "Tesseract OCR", "PaddleOCR", "Semantic and structure-aware chunking",
+            "Deduplication", "Knowledge base ingestion", "NumPy", "Pandas",
+        ],
     },
     {
-        name: "NumPy",
-        icon: numpy,
+        name: "Computer Vision & MLOps",
+        skills: ["PyTorch", "OpenCV", "Ultralytics", "MLflow", "NVIDIA TensorRT", "NVIDIA Jetson"],
     },
     {
-        name: "Pandas",
-        icon: pandas,
+        name: "Backend & Databases",
+        skills: ["FastAPI", "Gradio", "Celery", "PostgreSQL", "MS SQL Server", "Oracle", "Redis", "Qdrant", "Neo4j"],
     },
     {
-        name: "Rasa",
-        icon: rasa,
-    },
-    {
-        name: "TensorRT",
-        icon: tensorrt,
-    },
-    {
-        name: "MLflow",
-        icon: mlflow,
-    },
-    {
-        name: "PaddleOCR",
-        icon: paddlepaddle,
-    },
-    {
-        name: "Gradio",
-        icon: gradio,
-    },
-    // GenAI / LLMOps
-    {
-        name: "LangChain",
-        icon: langchain,
-    },
-    {
-        name: "LangGraph",
-        icon: langgraph,
-    },
-    {
-        name: "Ollama",
-        icon: ollama,
-    },
-    {
-        name: "vLLM",
-        icon: vllm,
-    },
-    // Backend / Data
-    {
-        name: "FastAPI",
-        icon: fastapi,
-    },
-    {
-        name: "Postgres",
-        icon: postgres,
-    },
-    {
-        name: "Qdrant",
-        icon: qdrant,
-    },
-    {
-        name: "Celery",
-        icon: celery,
-    },
-    // DevOps / Infra
-    {
-        name: "git",
-        icon: git,
-    },
-    {
-        name: "Linux",
-        icon: linux,
-    },
-    {
-        name: "docker",
-        icon: docker,
-    },
-    {
-        name: "Jenkins",
-        icon: jenkins,
-    },
-    {
-        name: "AWS",
-        icon: aws,
+        name: "Deployment & Infrastructure",
+        skills: ["Docker", "Docker Compose", "Jenkins", "GitHub", "Bitbucket", "Git", "Linux", "Windows Server", "AWS EC2", "Azure"],
     },
 ];
 
@@ -269,22 +170,34 @@ const certificates = [
         name: "Claude 101",
         description: "Anthropic — Claude fundamentals",
         image: claude101,
+        verificationUrl: "https://verify.skilljar.com/c/eov8sdk9psz2",
     },
     {
         name: "Claude Code 101",
         description: "Anthropic — Claude Code fundamentals",
         image: claudecode101,
+        verificationUrl: "https://verify.skilljar.com/c/eso5ku8ur249",
+    },
+    {
+        name: "Microsoft Certified: Azure AI Apps and Agents Developer Associate",
+        description: "Microsoft • AI-103",
+        verificationUrl: "https://learn.microsoft.com/api/credentials/share/en-us/NguyenVoXuanDai-6680/35113A93F894AC7B?sharingId=A08608C4571A53A2",
     },
 ];
 
 const projects = [
     {
         name: "Unified Enterprise Agentic Platform for Sales",
+        period: "August 2026 – Present",
         description:
-            "An enterprise agentic AI platform that turns a sales opportunity's CRM data and attached documents into grounded, fully-citeable sales intelligence. Multiple specialized LLM agents (\"rooms\") run over a single deal's dossier — every claim traceable back to its source, with no ungrounded generation.",
-        reposibility: [
+            "An enterprise agentic AI platform that turns a sales opportunity's CRM data and attached documents into grounded, fully-citeable sales intelligence. Multiple specialized LLM agents (\"rooms\") run over a single deal's dossier. The platform links generated insights to their sources.",
+        achievements: [
+            "Made sales insights traceable to CRM fields and source documents through per-fact citations.",
+            "Delivered deal-health scoring, work plans, and forecast-difference analysis through a multi-stage assessment engine.",
+        ],
+        responsibilities: [
             "Designed the end-to-end agentic architecture: four role-specialized conversational rooms streamed over SSE from one deterministically-built deal dossier",
-            "Built a RAG-free deterministic context pipeline with per-fact citations to eliminate hallucination risk",
+            "Built a RAG-free deterministic context pipeline with per-fact citations to link generated insights to the CRM fields and documents that support them",
             "Engineered a structure-aware ingestion service (parsing, chunking, citation/ledger generation) for lossless document understanding",
             "Implemented the guardrail & observability stack: PII anonymization, moderation, credit-limit enforcement, and Langfuse tracing",
         ],
@@ -298,16 +211,20 @@ const projects = [
             { name: "aws", color: "green-text-gradient" },
         ],
         image: dealHealth,
-        source_code_link: "https://github.com/",
     },
     {
         name: "Handwritten Math OCR & Grading Engine",
+        period: "May 2026 – Present",
         description:
-            "An end-to-end automated grading engine that reads students' handwritten mathematics answers directly from page images and marks them against the rubric. A vision-language model transcribes and awards marks in one pass; a deterministic layer arbitrates the governing error type and computes the final result, with per-step bounding boxes for annotation.",
-        reposibility: [
+            "An end-to-end automated grading engine that reads students' handwritten mathematics answers directly from page images and marks them against the rubric. A vision-language model transcribes and awards marks in one pass; a second stage classifies errors against a teacher-authored taxonomy and a deterministic layer computes the final result, with per-step bounding boxes for annotation.",
+        achievements: [
+            "Improved marking consistency by enforcing mark and error rules and resolving errors against a teacher-authored taxonomy.",
+            "Reduced inference cost and latency with caching and image preprocessing. Used the OpenAI Batch API at a 50% discount for bulk evaluation.",
+        ],
+        responsibilities: [
             "Architected a two-call grading pipeline (vision grade → text-only error classification) backed by a deterministic arbitration layer",
-            "Reduced inference cost & latency via content-hash cache, prompt-prefix caching, image downscaling, and OpenAI Batch API (50% discount)",
             "Engineered step-level localization to ground each graded step to a bounding box on the handwritten page",
+            "Built a rubric ingestion pipeline that extracts question papers and answer keys and checks them against each other",
             "Built a multi-layer evaluation framework: ground-truth audits and LLM-as-judge A/B regression across prompt versions",
         ],
         tags: [
@@ -319,16 +236,20 @@ const projects = [
             { name: "langfuse", color: "blue-text-gradient" },
         ],
         image: smartMath,
-        source_code_link: "https://github.com/",
     },
     {
         name: "Unified Enterprise AI Search & Knowledge Discovery",
+        period: "January 2026 – May 2026",
         description:
             "An enterprise unified search platform for multi-modal querying across structured relational databases and massive unstructured datasets (PDFs, Office docs, images). A natural-language interface over advanced LLMs delivers high-accuracy, low-latency internal knowledge discovery.",
-        reposibility: [
+        achievements: [
+            "Reduced the model's VRAM footprint by 40% through AWQ quantization and vLLM deployment.",
+            "Improved retrieval coverage by combining Text2SQL and semantic search, with SQL-based verification and Langfuse metrics.",
+        ],
+        responsibilities: [
             "Architected a hybrid retrieval engine routing queries between Text2SQL (structured) and semantic search (unstructured)",
-            "Reduced VRAM footprint by 40% while maximizing throughput via AWQ quantization and optimized vLLM deployment",
             "Engineered a multi-stage ingestion pipeline with automated OCR, semantic parsing, and deduplication",
+            "Built the vLLM serving infrastructure and custom AWQ quantization workflow",
             "Implemented a rigorous evaluation framework with SQL-based verification and Langfuse metrics",
         ],
         tags: [
@@ -341,17 +262,20 @@ const projects = [
             { name: "docling", color: "green-text-gradient" },
         ],
         image: knowledgeSearch,
-        source_code_link: "https://github.com/",
     },
     {
         name: "AI-Powered Tool Inventory Monitoring System",
+        period: "December 2025 – January 2026",
         description:
             "An intelligent computer-vision solution for automated inventory tracking of industrial tool drawers. Instance segmentation and object detection identify missing or misplaced tools in real-time from captured images, ensuring operational safety and tool accountability across manufacturing facilities.",
-        reposibility: [
-            "Achieved 95%+ detection/segmentation accuracy via a multi-model ensemble robust to challenging lighting",
-            "Reduced manual tool-auditing time by 85% with an automated real-time inference pipeline and visual feedback",
+        achievements: [
+            "Achieved 95%+ tool detection and segmentation accuracy and cut manual auditing time by 85%.",
+            "Tripled the training samples through synthetic data generation.",
+        ],
+        responsibilities: [
             "Established a full MLOps pipeline: annotation, experiment tracking, and version control",
-            "Built a synthetic-data generation framework (3x more samples) to overcome small-dataset constraints",
+            "Built a TensorRT-accelerated inference pipeline with flexible model switching and real-time visual alerts",
+            "Built a synthetic-data generation framework to overcome small-dataset constraints",
         ],
         tags: [
             { name: "python", color: "blue-text-gradient" },
@@ -363,15 +287,18 @@ const projects = [
             { name: "aws", color: "green-text-gradient" },
         ],
         image: toolsDetection,
-        source_code_link: "https://github.com/",
     },
     {
         name: "Real-Time Rock Fragment Size Analysis",
+        period: "June 2025 – December 2025",
         description:
             "A real-time AI solution for analyzing rock fragment sizes from live video streams. The system detects when material is being transported, segments individual rocks, and computes real-world dimensions to flag oversized fragments — alerting operators of anomalies instantly.",
-        reposibility: [
+        achievements: [
+            "Achieved 90% accuracy in classifying fragment sizes and detecting oversized anomalies.",
+            "Used real-time alerts to reduce downstream equipment damage and operational downtime.",
+        ],
+        responsibilities: [
             "Developed the pipeline combining instance segmentation with perspective-transformation/calibration for accurate size calculation",
-            "Achieved 90% accuracy classifying fragment sizes and detecting oversized anomalies",
             "Integrated the detection app with an ESP32 microcontroller via Bluetooth to trigger physical indicator lights",
             "Engineered remote monitoring via a LoRaWAN logging mechanism and comprehensive MLOps logging",
         ],
@@ -384,17 +311,20 @@ const projects = [
             { name: "lorawan", color: "blue-text-gradient" },
         ],
         image: rockSegmentation,
-        source_code_link: "https://github.com/",
     },
     {
         name: "Multi-Tenant RAG Marketing Chatbot Platform",
+        period: "January 2025 – June 2025",
         description:
             "An enterprise conversational-AI platform (a sub-module of a larger marketing campaign system) enabling businesses to rapidly deploy custom marketing chatbots. A Retrieval-Augmented Generation architecture grounds responses in proprietary knowledge bases, with secure data isolation across multiple tenants.",
-        reposibility: [
+        achievements: [
+            "Maintained 99.5% uptime across isolated tenant instances.",
+            "Improved response accuracy by 40% and reduced hallucination rates by 65%.",
+        ],
+        responsibilities: [
             "Architected an end-to-end RAG pipeline integrating LLMs with vector databases and proprietary knowledge bases",
-            "Maintained 99.5% uptime and strict data isolation across simultaneous tenant instances",
-            "Improved response accuracy 40% and reduced hallucination 65% via vector search + LLM reasoning",
             "Engineered RESTful APIs for conversation/session management and external marketing webhook integrations",
+            "Built a knowledge-base ingestion pipeline for chunking, metadata extraction, and embeddings",
         ],
         tags: [
             { name: "python", color: "blue-text-gradient" },
@@ -405,13 +335,17 @@ const projects = [
             { name: "postgres", color: "blue-text-gradient" },
         ],
         image: ragChatbot,
-        source_code_link: "https://github.com/",
     },
     {
         name: "Enterprise Self-Service NLP Chatbot Platform",
+        period: "2024",
         description:
             "A high-availability self-service platform enabling Marketing and Retail departments to independently create and deploy custom NLP chatbots to enhance customer care and sales operations.",
-        reposibility: [
+        achievements: [
+            "Achieved 99.9% uptime during peak operating hours and cut chatbot time to market by 50%.",
+            "Deployed a prototype that handled 30% of initial customer inquiries.",
+        ],
+        responsibilities: [
             "Architected the microservices platform for high availability, horizontal/vertical scaling, and multi-tenancy",
             "Developed core backend APIs for chatbot creation, integration, and deployment with Django REST Framework",
             "Implemented the CI/CD pipeline (Jenkins + ArgoCD + Kubernetes) and logging/monitoring",
@@ -427,17 +361,20 @@ const projects = [
             { name: "argocd", color: "green-text-gradient" },
         ],
         image: cbp,
-        source_code_link: "https://github.com/",
     },
     {
         name: "Automatic-Parking System (ALPR)",
+        period: "2024",
         description:
             "A real-time system that automatically identifies employee vehicle license plates (ALPR), controls the security fence, and provides simultaneous audio/visual notification of entry and exit events.",
-        reposibility: [
+        achievements: [
+            "Achieved 97.5% plate recognition accuracy and kept end-to-end latency below 150 ms.",
+            "Cut employee entry and exit time to one-fifth of the previous duration.",
+        ],
+        responsibilities: [
             "Designed the full system architecture integrating RTSP video feeds with backend access-control APIs",
             "Developed custom deep-learning models for vehicle/plate detection and character recognition",
-            "Achieved 97.5% plate-recognition accuracy under varying lighting and weather",
-            "Optimized the model for low-latency (<150ms) inference on NVIDIA Jetson for instant barrier operation",
+            "Optimized the model for low-latency inference on NVIDIA Jetson for instant barrier operation",
         ],
         tags: [
             { name: "python", color: "blue-text-gradient" },
@@ -448,16 +385,18 @@ const projects = [
             { name: "docker", color: "blue-text-gradient" },
         ],
         image: anpr,
-        source_code_link: "https://github.com/",
     },
     {
         name: "Facial Recognition Attendance System",
+        period: "2022",
         description:
             "A high-accuracy system for automated employee timekeeping, capable of simultaneous real-time facial recognition for multiple users without requiring direct camera focus. It records entry/exit events and logs history for workforce management.",
-        reposibility: [
+        achievements: [
+            "Achieved 99% facial recognition accuracy while processing multiple employees in real time.",
+        ],
+        responsibilities: [
             "Architected the large-scale solution integrating real-time RTSP streams with the timekeeping backend",
             "Implemented a robust face-detection pipeline with a state-of-the-art ArcFace vector-encoding model",
-            "Achieved 99% recognition accuracy and processed multiple users simultaneously in real-time",
             "Ensured data security and privacy compliance when integrating with HR APIs and historical storage",
         ],
         tags: [
@@ -469,7 +408,6 @@ const projects = [
             { name: "jetson", color: "blue-text-gradient" },
         ],
         image: face,
-        source_code_link: "https://github.com/",
     },
 ];
 

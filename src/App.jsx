@@ -35,7 +35,7 @@ const App = () => {
           </Suspense>
         </div>
         <footer className="relative z-10 py-6 text-center text-secondary text-[14px]">
-          Updated at 27 Oct 2026
+          CV updated 10 Dec 2026
         </footer>
       </div>
     </BrowserRouter>

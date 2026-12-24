@@ -13,15 +13,11 @@ const Hero = () => {
         </div>
         <div>
           <h1 className={`${styles.heroHeadText}`}>
-            Hi, I'm <span className="text-[#915eff]">Xuan Dai</span>
+            Hi, I&apos;m <span className="text-[#915eff]">Xuan Dai</span>
           </h1>
           <p className={`${styles.heroSubText} mt-5 text-white-100`}>
-            An AI Software Engineer specializing in Generative AI, agentic
-            multi-agent systems, and Computer Vision. I architect end-to-end AI
-            pipelines and optimize model deployment for production. With strong
-            English communication, I lead teams effectively and adapt quickly to
-            new environments.
-            <br />
+            AI Engineer with 5+ years of experience building production systems
+            in Generative AI and Computer Vision.
           </p>
         </div>
       </div>

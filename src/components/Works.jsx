@@ -7,7 +7,7 @@ import { SectionWrapper } from "../hoc";
 import { projects } from "../constants";
 import { fadeIn, textVariant } from "../utils/motion";
 
-const ProjectCard = ({ index, name, description, image, onClick }) => {
+const ProjectCard = ({ index, name, period, description, image, onClick }) => {
   return (
     <motion.div
       variants={fadeIn("up", "spring", index * 0.1, 0.75)}
@@ -16,7 +16,7 @@ const ProjectCard = ({ index, name, description, image, onClick }) => {
       className="glow-card rounded-2xl cursor-pointer"
       onClick={onClick}
     >
-      <div className="relative z-[1] bg-tertiary p-5 rounded-2xl sm:w-[360px] w-full h-[460px] flex flex-col">
+      <div className="relative z-[1] bg-tertiary p-5 rounded-2xl sm:w-[360px] w-full min-h-[460px] h-full flex flex-col">
         <div className="relative w-full h-[230px] shrink-0">
           <img
             src={image}
@@ -30,6 +30,7 @@ const ProjectCard = ({ index, name, description, image, onClick }) => {
         <h3 className="mt-5 text-white font-bold text-[24px] line-clamp-2">
           {name}
         </h3>
+        <p className="mt-1 text-sm text-secondary">{period}</p>
         <p className="mt-2 text-secondary text-[14px] line-clamp-3">
           {description}
         </p>
@@ -68,6 +69,9 @@ const ProjectModal = ({ project, dialogRef, onClose }) => (
           <h3 className="mt-5 text-white font-bold text-[26px]">
             {project.name}
           </h3>
+          <p className="mt-2 text-sm text-secondary">
+            AI Engineer · {project.period}
+          </p>
         </div>
 
         {/* Right: description + details */}
@@ -75,16 +79,25 @@ const ProjectModal = ({ project, dialogRef, onClose }) => (
           <p className="text-secondary text-[15px]">{project.description}</p>
 
           <hr className="my-5 border-t border-gray-600" />
-          <h5 className="text-white text-[16px] font-bold">Responsibilities:</h5>
+          <h4 className="text-base font-bold text-white">Achievements</h4>
           <ul className="mt-3 ml-5 list-disc space-y-2">
-            {project.reposibility.map((point, i) => (
-              <li key={i} className="text-white-100 text-[14px] tracking-wider">
+            {project.achievements.map((point) => (
+              <li key={point} className="text-white-100 text-[14px] tracking-wider">
+                {point}
+              </li>
+            ))}
+          </ul>
+          <h4 className="mt-5 text-base font-bold text-white">Responsibilities</h4>
+          <ul className="mt-3 ml-5 list-disc space-y-2">
+            {project.responsibilities.map((point) => (
+              <li key={point} className="text-white-100 text-[14px] tracking-wider">
                 {point}
               </li>
             ))}
           </ul>
 
-          <div className="mt-5 flex flex-wrap gap-2">
+          <h4 className="mt-5 text-base font-bold text-white">Technologies</h4>
+          <div className="mt-3 flex flex-wrap gap-2">
             {project.tags.map((tag) => (
               <p key={tag.name} className={`text-[14px] ${tag.color}`}>
                 #{tag.name}
@@ -120,18 +133,14 @@ const Works = () => {
           initial="hidden"
           whileInView="show"
         >
-          Following projects showcases my skills and experience through
-          real-world examples of my work. Each project is briefly described with
-          links to code repositories and live demos in it. It reflects my
-          ability to solve complex problems, work with different technologies,
-          and manage projects effectively.
+          Selected work in enterprise Generative AI and industrial Computer Vision.
         </motion.p>
       </div>
 
       <div className="mt-20 flex flex-wrap gap-7">
         {projects.map((project, index) => (
           <ProjectCard
-            key={`project-${index}`}
+            key={project.name}
             index={index}
             {...project}
             onClick={() => open(project)}

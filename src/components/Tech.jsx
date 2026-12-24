@@ -1,6 +1,3 @@
-import React from "react";
-
-import BallCanvas from "./canvas/Ball";
 import { SectionWrapper } from "../hoc";
 import { technologies } from "../constants";
 import { motion } from "framer-motion";
@@ -15,20 +12,25 @@ const Tech = () => {
         whileInView="show"
         // viewport={{ once: true }}
       >
-        <p className={`${styles.sectionSubText} `}>What i used to work on</p>
         <h2 className={`${styles.sectionHeadText}`}>Technical Skills.</h2>
       </motion.div>
       <motion.div
-        variants={fadeIn("left", "spring", 0.3, 1.5)}
+        variants={fadeIn("", "tween", 0, 0.5)}
         initial="hidden"
         whileInView="show"
-        // viewport={{ once: true, amount: 0.1 }}
-        className="mt-20 flex flex-row flex-wrap justify-center gap-10"
+        className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3"
       >
-        {technologies.map((technology) => (
-          <div className="w-28 h-28" key={technology.name}>
-            <BallCanvas icon={technology.icon} />
-          </div>
+        {technologies.map(({ name, skills }) => (
+          <section key={name} className="rounded-2xl bg-tertiary p-5">
+            <h3 className="text-lg font-bold text-white">{name}</h3>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {skills.map((skill) => (
+                <li key={skill} className="rounded-lg bg-black-100 px-3 py-1 text-sm text-secondary">
+                  {skill}
+                </li>
+              ))}
+            </ul>
+          </section>
         ))}
       </motion.div>
     </>

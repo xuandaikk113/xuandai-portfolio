@@ -1,4 +1,3 @@
-import React from "react";
 import { Tilt } from "react-tilt";
 import { motion } from "framer-motion";
 
@@ -39,16 +38,11 @@ const About = () => {
         variants={fadeIn("", "", 0.1, 1)}
         className="mt-4 text-secondary text-[17px] max-w-3xl leading-[30px]"
       >
-        I am a dedicated AI Software Engineer with 5 years of experience
-        designing and building robust, scalable intelligent systems. My
-        background spans both Generative AI and Computer Vision — architecting
-        end-to-end AI pipelines, optimizing large-scale model deployment for
-        production, and engineering autonomous multi-agent (agentic) workflows
-        with resilient task planning, state management, and tool integration. I
-        also build complex data-processing systems that unlock enterprise
-        insights, and I bring full professional English proficiency to global,
-        collaborative teams — committed to delivering tangible business value
-        through innovative AI solutions.
+        I design end-to-end AI and data pipelines, optimize model inference for
+        production, and build multi-agent workflows with structured planning,
+        state management, and tool integration. I turn deep learning research
+        into industrial applications and bring technical leadership and full
+        professional English proficiency to global teams.
       </motion.p>
       <div className="mt-20 flex flex-wrap gap-10">
         {services.map((service, index) => (

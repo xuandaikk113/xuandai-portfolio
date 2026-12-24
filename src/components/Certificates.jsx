@@ -1,4 +1,3 @@
-import React from "react";
 import { motion } from "framer-motion";
 
 import { styles } from "../styles";
@@ -6,7 +5,7 @@ import { SectionWrapper } from "../hoc";
 import { fadeIn, textVariant } from "../utils/motion";
 import { certificates } from "../constants";
 
-const CertificateCard = ({ index, name, description, image }) => (
+const CertificateCard = ({ index, name, description, image, verificationUrl }) => (
   <motion.div
     variants={fadeIn("", "spring", index * 0.3, 1.2)}
     initial="hidden"
@@ -16,27 +15,28 @@ const CertificateCard = ({ index, name, description, image }) => (
     className="glow-card rounded-3xl xs:w-[320px] w-full"
   >
     <div className="relative z-[1] h-full bg-black-200 p-10 rounded-3xl">
-      <p className="text-white font-black text-[24px]">***</p>
-
-      <div className="mt-1">
-        <div className="mt-3 flex justify-between items-center gap-1">
-          <div className="flex-1 flex flex-col">
-            <p className="text-white font-bold text-[24px]">
-              <span className="blue-text-gradient"></span> {name}
-            </p>
-            <p className="mt-2 text-white-90 font-medium text-[16px]">
-              <span className="blue-text-gradient"></span> {description}
-            </p>
-          </div>
-        </div>
+      <h3 className="text-xl font-bold text-white">{name}</h3>
+      <p className="mt-2 text-secondary">{description}</p>
+      {verificationUrl && (
+        <a
+          href={verificationUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Verify ${name} credential`}
+          className="mt-3 inline-block text-blue-400 underline"
+        >
+          Verify credential
+        </a>
+      )}
+      {image && (
         <img
           src={image}
-          alt={`feedback_by-${name}`}
+          alt={`${name} certificate`}
           loading="lazy"
           decoding="async"
-          className="mt-4 w-full h-full object-cover"
+          className="mt-4 w-full object-contain"
         />
-      </div>
+      )}
     </div>
   </motion.div>
 );
