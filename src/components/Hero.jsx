@@ -3,9 +3,9 @@ import { styles } from "../styles";
 
 const Hero = () => {
   return (
-    <section className="relative w-full h-screen mx-auto">
+    <section className="mx-auto flex min-h-screen w-full flex-col">
       <div
-        className={`${styles.paddingX} absolute inset-0 top-[120px] max-w-7xl mx-auto flex flex-row items-start gap-5`}
+        className={`${styles.paddingX} mx-auto flex w-full max-w-7xl flex-1 items-start gap-5 pt-[120px]`}
       >
         <div className="flex flex-col justify-center items-center mt-5">
           <div className="w-5 h-5 rounded-full bg-[#915eff]"></div>
@@ -17,11 +17,14 @@ const Hero = () => {
           </h1>
           <p className={`${styles.heroSubText} mt-5 text-white-100`}>
             AI Engineer with 5+ years of experience building production systems
-            in Generative AI and Computer Vision.
+            in Generative AI and Computer Vision. I build multi-agent workflows
+            that turn enterprise data into answers users can trace to the source.
+            I also optimize models for real-time inference on edge devices and
+            for high-concurrency serving in the cloud.
           </p>
         </div>
       </div>
-      <div className="absolute xs:bottom-10 bottom-32 w-full flex justify-center items-center">
+      <div className="flex w-full justify-center pb-10 pt-8">
         <a href="#about">
           <div className="w-[35px] h-[64px] rounded-3xl border-4 border-secondary flex justify-center items-start p-2">
             <motion.div

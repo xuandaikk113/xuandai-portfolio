@@ -19,6 +19,7 @@ import {
     ragChatbot,
 } from "../assets";
 import sts from "../assets/company/sts.png";
+import ai103 from "../assets/certificates/ai-103.png";
 
 export const navLinks = [
     {
@@ -181,6 +182,7 @@ const certificates = [
     {
         name: "Microsoft Certified: Azure AI Apps and Agents Developer Associate",
         description: "Microsoft • AI-103",
+        image: ai103,
         verificationUrl: "https://learn.microsoft.com/api/credentials/share/en-us/NguyenVoXuanDai-6680/35113A93F894AC7B?sharingId=A08608C4571A53A2",
     },
 ];
