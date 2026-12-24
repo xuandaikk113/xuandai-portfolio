@@ -1,71 +1,110 @@
-import { lazy, Suspense } from "react";
-import { motion } from "framer-motion";
-
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { useInView } from "framer-motion";
 import cvPdf from "../../cv_pdf/NguyenVoXuanDai_AI_Engineer-10Dec2026.pdf?url";
 import { styles } from "../styles";
 import { SectionWrapper } from "../hoc";
-import { fadeIn } from "../utils/motion";
+import { useReducedMotion } from "../utils/motion";
+import Reveal from "./Reveal";
 
 const EarthCanvas = lazy(() => import("./canvas/Earth"));
+const StarsCanvas = lazy(() => import("./canvas/Stars"));
+const email = "nguyenvoxuandaikk113@gmail.com";
+const linkedin = "https://www.linkedin.com/in/đài-nguyễn-682185210";
+const contacts = [
+  { label: "Email", value: email, href: `mailto:${email}` },
+  { label: "LinkedIn", value: linkedin, text: "Đài Nguyễn", href: linkedin },
+  { label: "Zalo", value: "0868325521" },
+];
+
+function writeClipboard(value) {
+  if (navigator.clipboard) return navigator.clipboard.writeText(value);
+
+  const input = document.createElement("textarea");
+  const focused = document.activeElement;
+  input.value = value;
+  input.readOnly = true;
+  input.className = "fixed left-0 top-0 opacity-0";
+  document.body.append(input);
+  input.select();
+  try {
+    if (!document.execCommand("copy")) throw new Error("Clipboard unavailable");
+  } finally {
+    input.remove();
+    focused?.focus({ preventScroll: true });
+  }
+}
 
 const Contact = () => {
+  const visualRef = useRef(null);
+  const request = useRef(0);
+  const nearViewport = useInView(visualRef, { margin: "300px", once: true });
+  const visible = useInView(visualRef);
+  const reducedMotion = useReducedMotion();
+  const [feedback, setFeedback] = useState(null);
+  const loadCanvas = nearViewport && !reducedMotion;
+  const staticGlobe = <div className="static-earth" data-textured={nearViewport} />;
+
+  useEffect(() => {
+    if (!feedback) return;
+    const timeout = window.setTimeout(() => setFeedback(null), 2600);
+    return () => window.clearTimeout(timeout);
+  }, [feedback]);
+
+  const copy = async ({ label, value }) => {
+    const id = ++request.current;
+    try {
+      await writeClipboard(value);
+      if (id === request.current) setFeedback({ label, copied: true });
+    } catch {
+      if (id === request.current) setFeedback({ label, copied: false });
+    }
+  };
+
   return (
-    <div className="xl:mt-12 flex xl:flex-row flex-col-reverse gap-10 overflow-hidden xl:min-h-[75vh]">
-      <motion.div
-        variants={fadeIn("", "tween", 0.2, 0.8)}
-        initial="hidden"
-        whileInView="show"
-        // viewport={{ once: true }}
-        className="min-w-0 xl:flex-[0.75] bg-black-100 p-8 rounded-2xl"
-      >
-        <p className={styles.sectionSubText}>Get in touch</p>
-        <h3 className={styles.sectionHeadText}>Contact.</h3>
-        <p className="mt-4 text-lg text-gray-400">
-          Feel free to contact me at the following information:
+    <div className="relative isolate grid items-center gap-6 overflow-hidden rounded-3xl border border-white/10 bg-black-100 lg:grid-cols-2">
+      {loadCanvas && (
+        <Suspense fallback={null}>
+          <StarsCanvas active={visible} />
+        </Suspense>
+      )}
+      <Reveal className="relative z-10 min-w-0 p-5 sm:p-8">
+        <h2 className={styles.sectionHeadText}>Contact.</h2>
+        <dl className="mt-5 divide-y divide-white/10">
+          {contacts.map(({ label, value, href, text }) => (
+            <div key={label} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 py-3">
+              <div className="min-w-0">
+                <dt className="text-sm text-secondary">{label}</dt>
+                <dd className="break-words text-white">
+                  {href ? <a href={href} className="contact-link">{text ?? value}</a> : value}
+                </dd>
+              </div>
+              <button
+                type="button"
+                aria-label={`Copy ${label === "LinkedIn" ? "LinkedIn profile URL" : label}`}
+                className="secondary-action min-w-[5.25rem] px-2 text-sm"
+                onClick={() => copy({ label, value })}
+              >
+                {feedback?.label === label && feedback.copied ? "Copied" : "Copy"}
+              </button>
+            </div>
+          ))}
+        </dl>
+        <p role="status" className={feedback && !feedback.copied ? "mt-2 text-sm text-rose-300" : "sr-only"}>
+          {feedback && (feedback.copied ? `${feedback.label} copied to clipboard.` : `Could not copy ${feedback.label}. Copy the text or link manually.`)}
         </p>
-        <div className="mt-8 flex flex-col gap-6">
-          <p className="text-xl text-white">
-            Email:{" "}
-            <a
-              href="mailto:nguyenvoxuandaikk113@gmail.com"
-              className="ml-2 break-words text-blue-400 underline"
-            >
-              nguyenvoxuandaikk113@gmail.com
-            </a>
-          </p>
-          <p className="text-xl text-white">
-            LinkedIn:{" "}
-            <a
-              href="https://www.linkedin.com/in/đài-nguyễn-682185210"
-              className="ml-2 text-blue-400 underline"
-            >
-              Đài Nguyễn
-            </a>
-          </p>
-          <p className="text-xl text-white">
-            Zalo: <span className="ml-2 text-blue-400">0868325521</span>
-          </p>
-        </div>
-        <a
-          href={cvPdf}
-          download="NguyenVoXuanDai_AI_Engineer-10Dec2026.pdf"
-          className="mt-8 inline-flex rounded-xl bg-[#915eff] px-5 py-3 font-semibold text-primary hover:bg-[#a77fff] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-        >
+        <a href={cvPdf} download="NguyenVoXuanDai_AI_Engineer-10Dec2026.pdf" className="primary-action mt-5">
           Download CV (PDF)
         </a>
-      </motion.div>
-
-      <motion.div
-        variants={fadeIn("", "tween", 0.2, 0.8)}
-        initial="hidden"
-        whileInView="show"
-        // viewport={{ once: true }}
-        className="xl:flex-1 xl:h-auto md:h-[450px] h-[300px]"
-      >
-        <Suspense fallback={null}>
-          <EarthCanvas />
-        </Suspense>
-      </motion.div>
+      </Reveal>
+      <div ref={visualRef} aria-hidden="true" className="pointer-events-none relative grid h-56 place-items-center sm:h-72 lg:h-[26rem]">
+        {loadCanvas ? (
+          <Suspense fallback={staticGlobe}>
+            <EarthCanvas active={visible} />
+          </Suspense>
+        ) : (
+          staticGlobe
+        )}
+      </div>
     </div>
   );
 };

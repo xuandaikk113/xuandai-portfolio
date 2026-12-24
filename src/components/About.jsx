@@ -1,56 +1,34 @@
-import { Tilt } from "react-tilt";
-import { motion } from "framer-motion";
-
 import { styles } from "../styles";
 import { services } from "../constants";
-import { fadeIn, textVariant } from "../utils/motion";
 import { SectionWrapper } from "../hoc";
+import Reveal from "./Reveal";
 
-const ServiceCard = ({ index, title, icon }) => {
-  return (
-    <Tilt className="xs:w-[250px] w-full cursor-pointer">
-      <motion.div
-        variants={fadeIn("right", "spring", index * 0.3, 0.75)}
-        className="w-full green-pink-gradient p-[1px] rounded-[20px] shadow-card"
-      >
-        <div
-          options={{ max: 45, scale: 1, speed: 450 }}
-          className="bg-tertiary rounded-[20px] py-5 px-12 min-h-[280px] flex flex-col justify-evenly items-center"
-        >
-          <img src={icon} alt={title} className="w-16 h-16 object-contain" />
-          <h3 className="text-white text-[20px] font-bold text-center">
-            {title}
-          </h3>
-        </div>
-      </motion.div>
-    </Tilt>
-  );
-};
-
-const About = () => {
-  return (
-    <>
-      <motion.div variants={textVariant()}>
-        <p className={styles.sectionSubText}>Introduction</p>
-        <h2 className={styles.sectionHeadText}>Overview.</h2>
-      </motion.div>
-      <motion.p
-        variants={fadeIn("", "", 0.1, 1)}
-        className="mt-4 text-secondary text-[17px] max-w-3xl leading-[30px]"
-      >
+const About = () => (
+  <>
+    <Reveal>
+      <h2 className={styles.sectionHeadText}>Overview.</h2>
+      <p className="mt-4 max-w-3xl text-base leading-relaxed text-secondary">
         I design end-to-end AI and data pipelines, optimize model inference for
         production, and build multi-agent workflows with structured planning,
         state management, and tool integration. I turn deep learning research
         into industrial applications and bring technical leadership and full
         professional English proficiency to global teams.
-      </motion.p>
-      <div className="mt-20 flex flex-wrap gap-10">
-        {services.map((service, index) => (
-          <ServiceCard key={service.title} index={index} {...service} />
-        ))}
-      </div>
-    </>
-  );
-};
+      </p>
+    </Reveal>
+    <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
+      {services.map(({ title, icon }, index) => (
+        <Reveal
+          as="article"
+          key={title}
+          index={index}
+          className="rounded-2xl border border-white/10 bg-tertiary p-4 sm:p-6"
+        >
+          <img src={icon} alt="" width="48" height="48" className="h-12 w-12 object-contain" />
+          <h3 className="mt-4 font-semibold text-white">{title}</h3>
+        </Reveal>
+      ))}
+    </div>
+  </>
+);
 
 export default SectionWrapper(About, "about");

@@ -1,5 +1,4 @@
-import { textVariant } from "../utils/motion";
-import { motion } from "framer-motion";
+import Reveal from "./Reveal";
 import { styles } from "../styles";
 import { SectionWrapper } from "../hoc";
 import {
@@ -65,19 +64,11 @@ const ExperienceCard = ({ experience }) => {
 const Experience = () => {
   return (
     <>
-      <motion.div
-        variants={textVariant()}
-        initial="hidden"
-        whileInView="show"
-        // viewport={{ once: true }}
-      >
-        <p className={styles.sectionSubText}>What I have done so far...</p>
-        <h2 className={styles.sectionHeadText}>Work Experience.</h2>
-      </motion.div>
-      <div className="mt-20 flex flex-col">
-        <VerticalTimeline>
-          {experiences.map((experience, index) => (
-            <ExperienceCard key={index} experience={experience} />
+      <Reveal as="h2" className={styles.sectionHeadText}>Work Experience.</Reveal>
+      <div className="mt-8 flex flex-col">
+        <VerticalTimeline animate={false}>
+          {experiences.map((experience) => (
+            <ExperienceCard key={experience.company_name} experience={experience} />
           ))}
         </VerticalTimeline>
       </div>

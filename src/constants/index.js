@@ -35,6 +35,10 @@ export const navLinks = [
         title: "Experience",
     },
     {
+        id: "skills",
+        title: "Skills",
+    },
+    {
         id: "projects",
         title: "Projects",
     },
@@ -163,6 +167,12 @@ const experiences = [
 
 const certificates = [
     {
+        name: "Microsoft Certified: Azure AI Apps and Agents Developer Associate",
+        description: "Microsoft • AI-103",
+        image: ai103,
+        verificationUrl: "https://learn.microsoft.com/api/credentials/share/en-us/NguyenVoXuanDai-6680/35113A93F894AC7B?sharingId=A08608C4571A53A2",
+    },
+    {
         name: "TOEIC Certificate",
         description: "Overall score: 975/990",
         image: toeic,
@@ -179,18 +189,14 @@ const certificates = [
         image: claudecode101,
         verificationUrl: "https://verify.skilljar.com/c/eso5ku8ur249",
     },
-    {
-        name: "Microsoft Certified: Azure AI Apps and Agents Developer Associate",
-        description: "Microsoft • AI-103",
-        image: ai103,
-        verificationUrl: "https://learn.microsoft.com/api/credentials/share/en-us/NguyenVoXuanDai-6680/35113A93F894AC7B?sharingId=A08608C4571A53A2",
-    },
+
 ];
 
 const projects = [
     {
         name: "Unified Enterprise Agentic Platform for Sales",
         period: "August 2026 – Present",
+        highlight: "Source-linked sales insights",
         description:
             "An enterprise agentic AI platform that turns a sales opportunity's CRM data and attached documents into grounded, fully-citeable sales intelligence. Multiple specialized LLM agents (\"rooms\") run over a single deal's dossier. The platform links generated insights to their sources.",
         achievements: [
@@ -217,6 +223,7 @@ const projects = [
     {
         name: "Handwritten Math OCR & Grading Engine",
         period: "May 2026 – Present",
+        highlight: "More consistent rubric grading",
         description:
             "An end-to-end automated grading engine that reads students' handwritten mathematics answers directly from page images and marks them against the rubric. A vision-language model transcribes and awards marks in one pass; a second stage classifies errors against a teacher-authored taxonomy and a deterministic layer computes the final result, with per-step bounding boxes for annotation.",
         achievements: [
@@ -242,6 +249,7 @@ const projects = [
     {
         name: "Unified Enterprise AI Search & Knowledge Discovery",
         period: "January 2026 – May 2026",
+        highlight: "40% lower VRAM footprint",
         description:
             "An enterprise unified search platform for multi-modal querying across structured relational databases and massive unstructured datasets (PDFs, Office docs, images). A natural-language interface over advanced LLMs delivers high-accuracy, low-latency internal knowledge discovery.",
         achievements: [
@@ -268,6 +276,7 @@ const projects = [
     {
         name: "AI-Powered Tool Inventory Monitoring System",
         period: "December 2025 – January 2026",
+        highlight: "85% less manual auditing time",
         description:
             "An intelligent computer-vision solution for automated inventory tracking of industrial tool drawers. Instance segmentation and object detection identify missing or misplaced tools in real-time from captured images, ensuring operational safety and tool accountability across manufacturing facilities.",
         achievements: [
@@ -293,6 +302,7 @@ const projects = [
     {
         name: "Real-Time Rock Fragment Size Analysis",
         period: "June 2025 – December 2025",
+        highlight: "90% accuracy on fragment sizing",
         description:
             "A real-time AI solution for analyzing rock fragment sizes from live video streams. The system detects when material is being transported, segments individual rocks, and computes real-world dimensions to flag oversized fragments — alerting operators of anomalies instantly.",
         achievements: [
@@ -317,6 +327,7 @@ const projects = [
     {
         name: "Multi-Tenant RAG Marketing Chatbot Platform",
         period: "January 2025 – June 2025",
+        highlight: "99.5% uptime across isolated tenants",
         description:
             "An enterprise conversational-AI platform (a sub-module of a larger marketing campaign system) enabling businesses to rapidly deploy custom marketing chatbots. A Retrieval-Augmented Generation architecture grounds responses in proprietary knowledge bases, with secure data isolation across multiple tenants.",
         achievements: [
@@ -341,6 +352,7 @@ const projects = [
     {
         name: "Enterprise Self-Service NLP Chatbot Platform",
         period: "2024",
+        highlight: "99.9% uptime during peak hours",
         description:
             "A high-availability self-service platform enabling Marketing and Retail departments to independently create and deploy custom NLP chatbots to enhance customer care and sales operations.",
         achievements: [
@@ -367,6 +379,7 @@ const projects = [
     {
         name: "Automatic-Parking System (ALPR)",
         period: "2024",
+        highlight: "97.5% license plate recognition accuracy",
         description:
             "A real-time system that automatically identifies employee vehicle license plates (ALPR), controls the security fence, and provides simultaneous audio/visual notification of entry and exit events.",
         achievements: [
@@ -391,6 +404,7 @@ const projects = [
     {
         name: "Facial Recognition Attendance System",
         period: "2022",
+        highlight: "99% facial recognition accuracy",
         description:
             "A high-accuracy system for automated employee timekeeping, capable of simultaneous real-time facial recognition for multiple users without requiring direct camera focus. It records entry/exit events and logs history for workforce management.",
         achievements: [

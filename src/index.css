@@ -9,14 +9,35 @@
   padding: 0;
   box-sizing: border-box;
   font-family: "Poppins", sans-serif;
-  scroll-behavior: smooth;
   color-scheme: dark;
 }
 
-.hash-span {
-  margin-top: -100px;
-  padding-bottom: 100px;
-  display: block;
+html {
+  scroll-behavior: smooth;
+}
+
+:where(a, button):focus-visible {
+  outline: 2px solid #ddd6fe;
+  outline-offset: 4px;
+}
+
+@layer components {
+  .primary-action,
+  .secondary-action {
+    @apply inline-flex min-h-11 items-center justify-center rounded-xl px-4 font-semibold transition-colors duration-200;
+  }
+
+  .primary-action {
+    @apply bg-violet-300 text-primary hover:bg-violet-200;
+  }
+
+  .secondary-action {
+    @apply border border-white/20 text-white hover:border-violet-300/70 hover:bg-white/10;
+  }
+
+  .contact-link {
+    @apply text-violet-200 underline underline-offset-4 hover:text-white;
+  }
 }
 
 .black-gradient {
@@ -201,94 +222,26 @@
   }
 }
 
-@keyframes bgScroll {
-  0% {
-    background-position: 0% 0%;
-  }
-  50% {
-    background-position: 100% 0%;
-  }
-  100% {
-    background-position: 0% 0%;
-  }
-}
-
 .bg-hero-pattern {
-  background-image: url('./assets/herobg.png'); /* Ensure you have a valid image path */
-  background-size: 120% 120%;
-  animation: bgScroll 20s linear infinite; /* Adjust duration as needed */
+  background-image: linear-gradient(90deg, rgba(5, 8, 22, 0.6), transparent),
+    url("./assets/herobg.png");
 }
 
-/* ===== Project card: "fairy light" glow travelling around the border ===== */
-@property --card-angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
+.static-earth {
+  width: min(54%, 16rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 27%, #4555a8, #080c29 77%);
+  box-shadow: 0 0 48px rgba(129, 140, 248, 0.25);
 }
 
-.glow-card {
-  position: relative;
-  /* border-radius comes from the element's own rounded-* class and is
-     inherited by the pseudo-elements below */
+.static-earth[data-textured="true"] {
+  background: radial-gradient(circle at 36% 27%, transparent 12%, #080c29 77%),
+    url("/planet/textures/Planet_baseColor.png") center / cover;
 }
 
-/* soft halo that spills outside the card edge */
-.glow-card::before {
-  content: "";
-  position: absolute;
-  inset: -3px;
-  border-radius: inherit;
-  background: conic-gradient(
-    from var(--card-angle),
-    transparent 0deg,
-    transparent 250deg,
-    rgba(145, 94, 255, 0.5) 300deg,
-    #d8b4fe 335deg,
-    #ffffff 352deg,
-    transparent 360deg
-  );
-  filter: blur(10px);
-  opacity: 0;
-  transition: opacity 0.5s ease;
-  z-index: 0;
-  pointer-events: none;
-}
-
-/* crisp point of light running along the exact border */
-.glow-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 2px;
-  background: conic-gradient(
-    from var(--card-angle),
-    transparent 0deg,
-    transparent 260deg,
-    #915eff 310deg,
-    #e9d5ff 340deg,
-    #ffffff 352deg,
-    transparent 360deg
-  );
-  /* show the gradient only in the 2px ring */
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity 0.5s ease;
-  z-index: 2;
-  pointer-events: none;
-}
-
-.glow-card:hover::before,
-.glow-card:hover::after {
-  opacity: 1;
-  animation: card-light-orbit 3.5s linear infinite;
-}
-
-@keyframes card-light-orbit {
-  to {
-    --card-angle: 360deg;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
