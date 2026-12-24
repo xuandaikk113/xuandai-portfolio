@@ -30,7 +30,7 @@ const Tech = () => (
       {featured.map(({ name, icon, highlights, accent }, index) => {
         const { skills } = technologies.find((group) => group.name === name);
         return (
-          <Reveal as="article" data-scroll-step index={index} key={name} className={`motion-card rounded-2xl border p-5 sm:p-6 ${accent}`}>
+          <Reveal as="article" data-scroll-step index={index} key={name} className={`motion-card orbit-card rounded-2xl border p-5 sm:p-6 ${accent}`}>
             <div className="flex items-center gap-4">
               <img src={icon} alt="" width="44" height="44" className="h-11 w-11 rounded-xl bg-black/25 p-2 object-contain" />
               <h3 className="text-xl font-bold text-white">{name}</h3>
@@ -49,7 +49,7 @@ const Tech = () => (
     </div>
     <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       {secondary.map(({ name, skills }, index) => (
-        <Reveal as="article" data-scroll-step index={index} key={name} className="rounded-2xl border border-white/10 bg-tertiary p-5 transition-colors duration-200 hover:border-violet-300/40">
+        <Reveal as="article" data-scroll-step index={index} key={name} className="motion-card orbit-card rounded-2xl border border-white/10 bg-tertiary p-5">
           <h3 className="font-semibold text-white">{name}</h3>
           <p className="mt-3 text-sm leading-relaxed text-secondary">{skills.join(" · ")}</p>
         </Reveal>

@@ -13,7 +13,7 @@ const Certificates = () => {
       <Reveal as="h2" className={styles.sectionHeadText}>Certificates.</Reveal>
       <div className="mt-8 grid gap-5 sm:grid-cols-2">
         {certificates.map((certificate, index) => (
-          <Reveal as="article" data-scroll-step index={index} key={certificate.name} className="motion-card flex flex-col rounded-2xl border border-white/10 bg-tertiary p-5 sm:p-6">
+          <Reveal as="article" data-scroll-step index={index} key={certificate.name} className="motion-card orbit-card flex flex-col rounded-2xl border border-white/10 bg-tertiary p-5 sm:p-6">
             <h3 className="text-lg font-bold text-white">{certificate.name}</h3>
             <p className="mt-1 text-sm text-secondary">{certificate.description}</p>
             <div className="mt-auto pt-4">

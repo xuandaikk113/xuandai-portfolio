@@ -3,28 +3,29 @@ import { useReducedMotion } from "../utils/motion";
 
 const viewport = { once: true, amount: 0.12 };
 const variants = {
-  hidden: { opacity: 0, y: 24 },
-  instant: { opacity: 1, y: 0, transition: { duration: 0 } },
-  visible: (index) => ({
+  hidden: ({ fromLeft }) => ({ opacity: 0, x: fromLeft ? -52 : 0, y: fromLeft ? 0 : 24 }),
+  instant: { opacity: 1, x: 0, y: 0, transition: { duration: 0 } },
+  visible: ({ index, fromLeft }) => ({
     opacity: 1,
+    x: 0,
     y: 0,
     transition: {
       type: "tween",
       ease: "easeOut",
-      duration: 0.58,
-      delay: (index % 3) * 0.07,
+      duration: fromLeft ? 0.68 : 0.58,
+      delay: fromLeft ? index * 0.11 : (index % 3) * 0.07,
     },
   }),
 };
 
-export default function Reveal({ as = "div", index = 0, ...props }) {
+export default function Reveal({ as = "div", index = 0, fromLeft = false, ...props }) {
   const reducedMotion = useReducedMotion();
   const Element = motion[as];
 
   return (
     <Element
       variants={variants}
-      custom={index}
+      custom={{ index, fromLeft }}
       initial={reducedMotion ? false : "hidden"}
       animate={reducedMotion ? "instant" : undefined}
       whileInView={reducedMotion ? undefined : "visible"}

@@ -20,6 +20,7 @@ const About = () => (
         <Reveal
           as="article"
           data-scroll-step
+          fromLeft
           key={title}
           index={index}
           className="motion-card rounded-2xl border border-white/10 bg-tertiary p-4 sm:p-6"
