@@ -71,21 +71,30 @@ const Contact = () => {
         <h2 className={styles.sectionHeadText}>Contact.</h2>
         <dl className="mt-5 divide-y divide-white/10">
           {contacts.map(({ label, value, href, text }) => (
-            <div key={label} className="contact-row grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 py-3">
-              <div className="min-w-0">
-                <dt className="text-sm text-secondary">{label}</dt>
-                <dd className="break-words text-white">
+            <div key={label} className="contact-row py-3">
+              <dt className="text-sm text-secondary">{label}</dt>
+              <dd className="flex min-w-0 items-center gap-1 text-white">
+                <span className="min-w-0 break-words">
                   {href ? <a href={href} className="contact-link">{text ?? value}</a> : value}
-                </dd>
-              </div>
-              <button
-                type="button"
-                aria-label={`Copy ${label === "LinkedIn" ? "LinkedIn profile URL" : label}`}
-                className="secondary-action min-w-[5.25rem] px-2 text-sm"
-                onClick={() => copy({ label, value })}
-              >
-                {feedback?.label === label && feedback.copied ? "Copied" : "Copy"}
-              </button>
+                </span>
+                <button
+                  type="button"
+                  aria-label={`Copy ${label === "LinkedIn" ? "LinkedIn profile URL" : label}`}
+                  className="-my-2.5 grid h-11 w-11 shrink-0 place-items-center rounded-lg text-violet-200 transition-colors hover:bg-white/10 hover:text-white"
+                  onClick={() => copy({ label, value })}
+                >
+                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    {feedback?.label === label && feedback.copied ? (
+                      <path d="m5 12 4 4L19 6" />
+                    ) : (
+                      <>
+                        <rect x="8" y="8" width="12" height="12" rx="2" />
+                        <path d="M16 4H6a2 2 0 0 0-2 2v10" />
+                      </>
+                    )}
+                  </svg>
+                </button>
+              </dd>
             </div>
           ))}
         </dl>

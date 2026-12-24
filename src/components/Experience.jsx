@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useInView } from "framer-motion";
 import Reveal from "./Reveal";
 import PreviewDialog from "./PreviewDialog";
@@ -12,20 +12,14 @@ import {
 import { experiences } from "../constants";
 import "react-vertical-timeline-component/style.min.css";
 
-function getTimelineRootMargin() {
-  const height = window.innerHeight;
-  const visibleBand = Math.min(300, Math.max(240, Math.round(height * 0.34)));
-  return `0px 0px -${Math.max(0, height - visibleBand)}px 0px`;
-}
-
-function ExperienceEntry({ experience, windowMargin, reducedMotion, onSelect }) {
+function ExperienceEntry({ experience, index, reducedMotion, onSelect }) {
   const heading = useRef(null);
-  const entered = useInView(heading, { margin: windowMargin, once: true });
-  const animationClass = reducedMotion ? "" : entered ? "timeline-entered" : "timeline-waiting";
+  const entered = useInView(heading, { margin: "-56px 0px 0px 0px", once: true });
 
   return (
     <VerticalTimelineElement
-      className={`vertical-timeline-element--work ${animationClass}`}
+      className={`vertical-timeline-element--work ${entered && !reducedMotion ? "timeline-entered" : ""}`}
+      style={{ "--timeline-delay": `${index * 80}ms` }}
       contentStyle={{ background: "#1d1836", color: "#fff" }}
       contentArrowStyle={{ borderRight: "7px solid #232631" }}
       date={experience.date}
@@ -53,24 +47,17 @@ function ExperienceEntry({ experience, windowMargin, reducedMotion, onSelect }) 
 const Experience = () => {
   const reducedMotion = useReducedMotion();
   const [selected, setSelected] = useState(null);
-  const [rootMargin, setRootMargin] = useState(getTimelineRootMargin);
-
-  useEffect(() => {
-    const resize = () => setRootMargin(getTimelineRootMargin());
-    window.addEventListener("resize", resize);
-    return () => window.removeEventListener("resize", resize);
-  }, []);
 
   return (
     <>
       <Reveal as="h2" className={styles.sectionHeadText}>Work Experience.</Reveal>
       <div className="mt-5 sm:mt-8">
         <VerticalTimeline animate={false}>
-          {experiences.map((experience) => (
+          {experiences.map((experience, index) => (
             <ExperienceEntry
               key={experience.company_name}
               experience={experience}
-              windowMargin={rootMargin}
+              index={index}
               reducedMotion={reducedMotion}
               onSelect={setSelected}
             />

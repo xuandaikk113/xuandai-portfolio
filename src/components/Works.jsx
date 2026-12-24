@@ -19,7 +19,11 @@ const Works = () => {
       <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
         {projects.map((item, index) => (
           <Reveal as="article" data-scroll-step index={index} key={item.name} className="motion-card orbit-card flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-tertiary">
-            <img src={item.image} alt="" loading="lazy" decoding="async" className="project-media aspect-video w-full bg-black-100 object-contain" />
+            <div className="project-media">
+              <div className="project-media-inset">
+                <img src={item.image} alt="" loading="lazy" decoding="async" />
+              </div>
+            </div>
             <div className="flex flex-1 flex-col p-5">
               <p className="text-sm font-medium text-violet-300">{item.highlight}</p>
               <h3 className="mt-2 text-xl font-bold text-white">{item.name}</h3>

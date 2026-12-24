@@ -18,7 +18,7 @@ const App = () => {
   useSectionScroll(main);
 
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, "") || "/"}>
       <div className="relative z-0 bg-primary">
         <Navbar />
         <main ref={main}>
