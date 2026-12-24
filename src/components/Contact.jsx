@@ -61,17 +61,17 @@ const Contact = () => {
   };
 
   return (
-    <div className="relative isolate grid items-center gap-6 overflow-hidden rounded-3xl border border-white/10 bg-black-100 lg:grid-cols-2">
+    <div className="contact-layout relative isolate grid items-center gap-2 overflow-hidden rounded-3xl border border-white/10 bg-black-100 lg:grid-cols-2 lg:gap-6">
       {loadCanvas && (
         <Suspense fallback={null}>
           <StarsCanvas active={visible} />
         </Suspense>
       )}
-      <Reveal className="relative z-10 min-w-0 p-5 sm:p-8">
+      <Reveal className="contact-details relative z-10 min-w-0 p-5 sm:p-8">
         <h2 className={styles.sectionHeadText}>Contact.</h2>
         <dl className="mt-5 divide-y divide-white/10">
           {contacts.map(({ label, value, href, text }) => (
-            <div key={label} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 py-3">
+            <div key={label} className="contact-row grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 py-3">
               <div className="min-w-0">
                 <dt className="text-sm text-secondary">{label}</dt>
                 <dd className="break-words text-white">
@@ -96,7 +96,7 @@ const Contact = () => {
           Download CV (PDF)
         </a>
       </Reveal>
-      <div ref={visualRef} aria-hidden="true" className="pointer-events-none relative grid h-56 place-items-center sm:h-72 lg:h-[26rem]">
+      <div ref={visualRef} aria-hidden="true" className="contact-visual pointer-events-none relative grid place-items-center">
         {loadCanvas ? (
           <Suspense fallback={staticGlobe}>
             <EarthCanvas active={visible} />

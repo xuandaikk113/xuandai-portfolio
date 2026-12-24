@@ -1,4 +1,6 @@
+import { useRef } from "react";
 import { BrowserRouter } from "react-router-dom";
+import { useSectionScroll } from "./utils/sectionScroll";
 import {
   About,
   Contact,
@@ -12,12 +14,15 @@ import {
 } from "./components";
 
 const App = () => {
+  const main = useRef(null);
+  useSectionScroll(main);
+
   return (
     <BrowserRouter>
       <div className="relative z-0 bg-primary">
         <Navbar />
-        <main>
-          <div className="bg-hero-pattern bg-cover bg-center bg-no-repeat">
+        <main ref={main}>
+          <div className="bg-hero-pattern">
             <Hero />
           </div>
           <About />

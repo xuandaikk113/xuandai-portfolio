@@ -1,4 +1,7 @@
+import { useState } from "react";
 import Reveal from "./Reveal";
+import PreviewDialog from "./PreviewDialog";
+import { useReducedMotion } from "../utils/motion";
 import { styles } from "../styles";
 import { SectionWrapper } from "../hoc";
 import {
@@ -8,70 +11,66 @@ import {
 import { experiences } from "../constants";
 import "react-vertical-timeline-component/style.min.css";
 
-const ExperienceCard = ({ experience }) => {
-  return (
-    <VerticalTimelineElement
-      className="vertical-timeline-element--work"
-      contentStyle={{ background: "#1d1836", color: "#fff" }}
-      contentArrowStyle={{ borderRight: "7px solid  #232631" }}
-      date={experience.date}
-      iconStyle={{ background: experience.iconBg }}
-      icon={
-        <div className="flex justify-center items-center w-full h-full">
-          <img
-            src={experience.icon}
-            alt={experience.company_name}
-            className="w-[80%] h-[80%] object-contain rounded-full"
-          />
-        </div>
-      }
-    >
-      <div>
-        <h3 className="text-white text-[24px] font-bold">{experience.title}</h3>
-        <p
-          className="text-secondary text-[16px] font-semibold"
-          style={{ margin: 0 }}
-        >
-          {experience.company_name}
-        </p>
-      </div>
-      <ul className="mt-5 ml-5 list-disc space-y-2">
-        {experience.points.map((point, index) => (
-          <li
-            key={`experience-point-${index}`}
-            className="text-white-100 text-[14px] pl-1 tracking-wider"
-          >
-            {point}
-          </li>
-        ))}
-      </ul>
-      <hr className="my-5 border-t border-gray-600" />
-      <h5 className="text-white text-[20px] font-bold">Projects:</h5>
-      <ul className="mt-5 ml-5 list-disc space-y-2">
-        {experience.projects.map((project, index) => (
-          <li
-            key={`experience-project-${index}`}
-            className="text-white-100 text-[14px] pl-1 tracking-wider"
-          >
-            {project}
-          </li>
-        ))}
-      </ul>
-    </VerticalTimelineElement>
-  );
-};
-
 const Experience = () => {
+  const reducedMotion = useReducedMotion();
+  const [selected, setSelected] = useState(null);
+
   return (
     <>
       <Reveal as="h2" className={styles.sectionHeadText}>Work Experience.</Reveal>
-      <div className="mt-8 flex flex-col">
-        <VerticalTimeline animate={false}>
+      <div className="mt-5 sm:mt-8">
+        <VerticalTimeline animate={!reducedMotion} className="experience-motion">
           {experiences.map((experience) => (
-            <ExperienceCard key={experience.company_name} experience={experience} />
+            <VerticalTimelineElement
+              key={experience.company_name}
+              className="vertical-timeline-element--work"
+              contentStyle={{ background: "#1d1836", color: "#fff" }}
+              contentArrowStyle={{ borderRight: "7px solid #232631" }}
+              date={experience.date}
+              iconStyle={{ background: experience.iconBg }}
+              icon={
+                <div className="grid h-full w-full place-items-center">
+                  <img src={experience.icon} alt="" className="h-4/5 w-4/5 rounded-full object-contain" />
+                </div>
+              }
+            >
+              <h3 className="text-xl font-bold text-white sm:text-2xl">{experience.title}</h3>
+              <p className="text-secondary" style={{ margin: "0.35rem 0 0" }}>{experience.company_name}</p>
+              <button
+                type="button"
+                className="secondary-action mt-4 text-sm"
+                aria-label={`View experience at ${experience.company_name}`}
+                onClick={() => setSelected(experience)}
+              >
+                View experience
+              </button>
+            </VerticalTimelineElement>
           ))}
         </VerticalTimeline>
       </div>
+
+      <PreviewDialog open={Boolean(selected)} onClose={() => setSelected(null)} labelId="experience-preview-title">
+        {selected && (
+          <div className="p-5 pt-2 sm:p-7 sm:pt-2">
+            <h3 id="experience-preview-title" className="text-xl font-bold">{selected.title}</h3>
+            <p className="mt-2 text-sm text-secondary">{selected.company_name} · {selected.date}</p>
+            <div className="mt-5 grid gap-6 md:grid-cols-2">
+              <section>
+                <h4 className="font-semibold text-white">Responsibilities</h4>
+                <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-relaxed text-secondary">
+                  {selected.points.map((point) => <li key={point}>{point}</li>)}
+                </ul>
+              </section>
+              <section>
+                <h4 className="font-semibold text-white">Projects</h4>
+                <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-relaxed text-secondary">
+                  {selected.projects.map((project) => <li key={project}>{project}</li>)}
+                </ul>
+              </section>
+            </div>
+          </div>
+        )}
+      </PreviewDialog>
     </>
   );
 };

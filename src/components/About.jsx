@@ -19,9 +19,10 @@ const About = () => (
       {services.map(({ title, icon }, index) => (
         <Reveal
           as="article"
+          data-scroll-step
           key={title}
           index={index}
-          className="rounded-2xl border border-white/10 bg-tertiary p-4 sm:p-6"
+          className="motion-card rounded-2xl border border-white/10 bg-tertiary p-4 sm:p-6"
         >
           <img src={icon} alt="" width="48" height="48" className="h-12 w-12 object-contain" />
           <h3 className="mt-4 font-semibold text-white">{title}</h3>

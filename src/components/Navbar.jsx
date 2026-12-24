@@ -19,7 +19,7 @@ const Navbar = () => {
         }
       }}
     >
-      <div className="relative mx-auto flex min-h-[72px] max-w-7xl items-center justify-between gap-4">
+      <div className="site-header-row relative mx-auto flex max-w-7xl items-center justify-between gap-4">
         <Link
           to="/"
           className="flex min-h-11 items-center gap-2 font-bold text-white"
@@ -29,7 +29,7 @@ const Navbar = () => {
           }}
         >
           <img src={letterD} alt="" width="36" height="36" className="h-9 w-9 object-contain invert" />
-          <span>Xuan Dai</span>
+          <span>Xuan Dai <span className="hidden sm:inline">| AI Engineer</span></span>
         </Link>
         <button
           ref={menuButton}
@@ -44,7 +44,7 @@ const Navbar = () => {
         </button>
         <ul
           id="main-navigation-links"
-          className={`${open ? "flex" : "hidden"} absolute right-0 top-full min-w-48 flex-col rounded-xl border border-white/10 bg-tertiary p-2 lg:static lg:flex lg:flex-row lg:gap-2 lg:border-0 lg:bg-transparent lg:p-0`}
+          className={`${open ? "flex" : "hidden"} site-navigation-links absolute right-0 top-full min-w-48 flex-col rounded-xl border border-white/10 bg-tertiary p-2 lg:static lg:flex lg:flex-row lg:gap-2 lg:border-0 lg:bg-transparent lg:p-0`}
         >
           {navLinks.map(({ id, title }) => (
             <li key={id}>

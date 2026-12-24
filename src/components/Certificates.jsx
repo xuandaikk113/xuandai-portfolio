@@ -13,7 +13,7 @@ const Certificates = () => {
       <Reveal as="h2" className={styles.sectionHeadText}>Certificates.</Reveal>
       <div className="mt-8 grid gap-5 sm:grid-cols-2">
         {certificates.map((certificate, index) => (
-          <Reveal as="article" index={index} key={certificate.name} className="flex flex-col rounded-2xl border border-white/10 bg-tertiary p-5 sm:p-6">
+          <Reveal as="article" data-scroll-step index={index} key={certificate.name} className="motion-card flex flex-col rounded-2xl border border-white/10 bg-tertiary p-5 sm:p-6">
             <h3 className="text-lg font-bold text-white">{certificate.name}</h3>
             <p className="mt-1 text-sm text-secondary">{certificate.description}</p>
             <div className="mt-auto pt-4">
@@ -22,9 +22,9 @@ const Certificates = () => {
                 alt={`${certificate.name} certificate`}
                 loading="lazy"
                 decoding="async"
-                className="h-40 w-full rounded-xl bg-black-100 object-contain sm:h-52"
+                className="certificate-media w-full rounded-xl bg-black-100 object-contain"
               />
-              <div className="mt-3 flex flex-wrap items-center gap-3">
+              <div className="mt-3 flex flex-wrap items-center justify-center gap-3">
                 <button
                   type="button"
                   className="secondary-action text-sm"
