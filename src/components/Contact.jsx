@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { useInView } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import cvPdf from "../../cv_pdf/NguyenVoXuanDai_AI_Engineer-10Dec2026.pdf?url";
 import { styles } from "../styles";
 import { SectionWrapper } from "../hoc";
@@ -67,11 +67,20 @@ const Contact = () => {
           <StarsCanvas active={visible} />
         </Suspense>
       )}
-      <Reveal className="contact-details relative z-10 min-w-0 p-5 sm:p-8">
-        <h2 className={styles.sectionHeadText}>Contact.</h2>
+      <motion.div
+        className="contact-details relative z-10 min-w-0 p-5 sm:p-8"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ amount: 0.2 }}
+        variants={{
+          hidden: {},
+          visible: { transition: { staggerChildren: 0.16 } },
+        }}
+      >
+        <Reveal grouped as="h2" className={styles.sectionHeadText}>Contact.</Reveal>
         <dl className="mt-5 pl-3 sm:pl-6 divide-y divide-white/10">
           {contacts.map(({ label, value, href, text }) => (
-            <div key={label} className="contact-row py-3">
+            <Reveal grouped key={label} className="contact-row py-3">
               <dt className="text-sm text-secondary">{label}</dt>
               <dd className="flex min-w-0 items-center gap-1 text-white">
                 <span className="min-w-0 break-words">
@@ -95,17 +104,33 @@ const Contact = () => {
                   </svg>
                 </button>
               </dd>
-            </div>
+            </Reveal>
           ))}
         </dl>
         <p role="status" className={feedback && !feedback.copied ? "mt-2 text-sm text-rose-300" : "sr-only"}>
           {feedback && (feedback.copied ? `${feedback.label} copied to clipboard.` : `Could not copy ${feedback.label}. Copy the text or link manually.`)}
         </p>
-        <a href={cvPdf} download="NguyenVoXuanDai_AI_Engineer-10Dec2026.pdf" className="primary-action mt-5">
+        <Reveal
+          grouped
+          as="a"
+          href={cvPdf}
+          download="NguyenVoXuanDai_AI_Engineer-10Dec2026.pdf"
+          className="primary-action ml-3 mt-5 gap-2.5 border border-white/40 bg-gradient-to-r from-violet-200 to-violet-400 px-5 py-3 shadow-lg shadow-violet-500/25 transition-shadow hover:shadow-violet-400/50 sm:ml-6"
+        >
+          <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />
+          </svg>
           Download CV (PDF)
-        </a>
-      </Reveal>
-      <div ref={visualRef} aria-hidden="true" className="contact-visual pointer-events-none relative grid place-items-center">
+        </Reveal>
+      </motion.div>
+      <motion.div
+        ref={visualRef}
+        aria-hidden="true"
+        className="contact-visual pointer-events-none relative grid place-items-center"
+        initial={false}
+        animate={{ opacity: reducedMotion || visible ? 1 : 0 }}
+        transition={{ duration: reducedMotion ? 0 : 0.7 }}
+      >
         {loadCanvas ? (
           <Suspense fallback={staticGlobe}>
             <EarthCanvas active={visible} />
@@ -113,7 +138,7 @@ const Contact = () => {
         ) : (
           staticGlobe
         )}
-      </div>
+      </motion.div>
     </div>
   );
 };
