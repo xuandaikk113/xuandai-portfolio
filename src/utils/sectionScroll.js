@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
 import { useReducedMotion } from "./motion";
 
 const wheelThreshold = 24;
@@ -12,10 +12,15 @@ function layoutTop(element) {
   return top;
 }
 
-function getScrollStops(main) {
+function scrollViewport() {
   const root = document.documentElement;
   const inset = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
-  const viewport = root.clientHeight - inset;
+  return { inset, viewport: root.clientHeight - inset };
+}
+
+function getScrollStops(main) {
+  const root = document.documentElement;
+  const { inset, viewport } = scrollViewport();
   const maxScroll = Math.max(0, root.scrollHeight - root.clientHeight);
   const stops = [0];
 
@@ -59,6 +64,30 @@ function getScrollStops(main) {
 
 export function useSectionScroll(mainRef) {
   const reducedMotion = useReducedMotion();
+
+  useLayoutEffect(() => {
+    const profile = mainRef.current.querySelector(".profile-screen");
+    const sections = Array.from(profile.children);
+
+    // Preserve both native hash links while sharing a single wheel stop when they fit.
+    function alignProfileLinks() {
+      const fits = profile.offsetHeight <= scrollViewport().viewport + alignmentTolerance;
+      const top = layoutTop(profile);
+      for (const section of sections) {
+        section.style.scrollMarginTop = fits ? `${layoutTop(section) - top}px` : "";
+      }
+    }
+
+    alignProfileLinks();
+    const observer = new ResizeObserver(alignProfileLinks);
+    observer.observe(profile);
+    sections.forEach((section) => observer.observe(section));
+    window.addEventListener("resize", alignProfileLinks);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", alignProfileLinks);
+    };
+  }, [mainRef]);
 
   useEffect(() => {
     let pendingDelta = 0;
