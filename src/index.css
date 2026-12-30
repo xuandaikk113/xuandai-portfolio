@@ -506,6 +506,11 @@ html {
   to { --card-border-angle: 360deg; }
 }
 
+@keyframes view-shine {
+  0% { transform: translateX(-130%) skewX(-20deg); }
+  25%, 100% { transform: translateX(270%) skewX(-20deg); }
+}
+
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .orbit-card::after {
     content: "";
@@ -535,6 +540,36 @@ html {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .view-action {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .view-action::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 42%;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, #fff4 32%, white, #fff4 68%, transparent);
+    opacity: 0.4;
+    animation: view-shine 4s ease-in-out infinite backwards;
+  }
+
+  .primary-action.view-action::before {
+    opacity: 0.9;
+  }
+
+  :is(.orbit-card, .vertical-timeline-element):nth-child(3n + 2) .view-action::before {
+    animation-delay: 300ms;
+  }
+
+  :is(.orbit-card, .vertical-timeline-element):nth-child(3n) .view-action::before {
+    animation-delay: 600ms;
+  }
+
   .hero-grid[data-visible="false"] > * {
     opacity: 0;
   }

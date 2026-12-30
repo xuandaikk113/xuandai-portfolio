@@ -31,7 +31,7 @@ const Works = () => {
               <div className="mt-auto pt-4">
                 <button
                   type="button"
-                  className="secondary-action text-sm"
+                  className="secondary-action view-action text-sm"
                   aria-label={`View details for ${item.name}`}
                   onClick={() => setProject(item)}
                 >

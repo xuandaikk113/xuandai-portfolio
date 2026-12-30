@@ -36,7 +36,7 @@ function ExperienceEntry({ index, onSelect }) {
       <p className="text-secondary" style={{ margin: "0.35rem 0 0" }}>{experience.company_name}</p>
       <button
         type="button"
-        className="secondary-action mt-4 text-sm"
+        className="secondary-action view-action mt-4 text-sm"
         aria-label={`View experience at ${experience.company_name}`}
         onClick={() => onSelect(experience)}
       >
