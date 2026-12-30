@@ -147,6 +147,7 @@ const experiences = [
         title: "AI Engineer",
         company_name: "Saigon Technology (STS)",
         icon: sts,
+        iconClassName: "bg-white p-1 sm:p-1.5",
         iconBg: "#E6DEDD",
         date: "December 2025 - Present",
         points: [

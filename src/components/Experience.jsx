@@ -12,7 +12,8 @@ import {
 import { experiences } from "../constants";
 import "react-vertical-timeline-component/style.min.css";
 
-function ExperienceEntry({ experience, index, onSelect }) {
+function ExperienceEntry({ index, onSelect }) {
+  const experience = experiences[index];
   return (
     <VerticalTimelineElement
       className="vertical-timeline-element--work"
@@ -22,8 +23,12 @@ function ExperienceEntry({ experience, index, onSelect }) {
       date={experience.date}
       iconStyle={{ background: experience.iconBg }}
       icon={
-        <div className="grid h-full w-full place-items-center">
-          <img src={experience.icon} alt="" className="h-4/5 w-4/5 rounded-full object-contain" />
+        <div className="flex h-full w-full items-center justify-center">
+          <img
+            src={experience.icon}
+            alt=""
+            className={`h-4/5 w-4/5 rounded-full object-contain ${experience.iconClassName ?? ""}`}
+          />
         </div>
       }
     >
@@ -55,7 +60,6 @@ const Experience = () => {
           {experiences.map((experience, index) => (
             <ExperienceEntry
               key={experience.company_name}
-              experience={experience}
               index={index}
               onSelect={setSelected}
             />

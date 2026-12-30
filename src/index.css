@@ -535,7 +535,11 @@ html {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-grid > * {
+  .hero-grid[data-visible="false"] > * {
+    opacity: 0;
+  }
+
+  .hero-grid[data-visible="true"] > * {
     animation: hero-enter 500ms ease-out backwards;
   }
 
