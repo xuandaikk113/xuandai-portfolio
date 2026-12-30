@@ -25,17 +25,21 @@ const App = () => {
           <div className="bg-hero-pattern">
             <Hero />
           </div>
-          <About />
-          <Education />
+          <div className="profile-screen">
+            <About />
+            <Education />
+          </div>
           <Experience />
           <Tech />
           <Works />
           <Certificates />
-          <Contact />
+          <div className="contact-screen">
+            <Contact />
+            <footer className="relative z-10 py-4 text-center text-secondary text-[14px]">
+              CV updated 10 Dec 2026
+            </footer>
+          </div>
         </main>
-        <footer className="relative z-10 py-6 text-center text-secondary text-[14px]">
-          CV updated 10 Dec 2026
-        </footer>
       </div>
     </BrowserRouter>
   );

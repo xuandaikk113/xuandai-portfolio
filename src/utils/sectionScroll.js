@@ -33,10 +33,16 @@ function getScrollStops(main) {
   for (const section of main.children) {
     const sectionTop = layoutTop(section);
     addStop(sectionTop);
-    if (section.offsetHeight <= viewport && ["about", "skills"].includes(section.id)) continue;
+    if (section.offsetHeight <= viewport + alignmentTolerance) continue;
+
+    // Align the last project row with the bottom of the second screen when both fit.
+    if (section.id === "projects" && section.offsetHeight <= 2 * viewport) {
+      addStop(sectionTop + section.offsetHeight - viewport);
+      continue;
+    }
 
     let lastRowTop = -Infinity;
-    for (const item of section.querySelectorAll("[data-scroll-step], .vertical-timeline-element--work")) {
+    for (const item of section.querySelectorAll("[data-scroll-step], #education, .vertical-timeline-element--work")) {
       const top = layoutTop(item);
       if (top - lastRowTop <= alignmentTolerance) continue;
       const firstRow = lastRowTop === -Infinity;
