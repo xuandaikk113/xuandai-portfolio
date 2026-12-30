@@ -555,19 +555,19 @@ html {
     pointer-events: none;
     background: linear-gradient(90deg, transparent, #fff4 32%, white, #fff4 68%, transparent);
     opacity: 0.4;
-    animation: view-shine 4s ease-in-out infinite backwards;
+    animation: view-shine 4s ease-in-out var(--shine-delay, 0ms) infinite backwards;
   }
 
   .primary-action.view-action::before {
     opacity: 0.9;
   }
 
-  :is(.orbit-card, .vertical-timeline-element):nth-child(3n + 2) .view-action::before {
-    animation-delay: 300ms;
+  :is(#projects .orbit-card, .vertical-timeline-element):nth-child(3n + 2) .view-action {
+    --shine-delay: 300ms;
   }
 
-  :is(.orbit-card, .vertical-timeline-element):nth-child(3n) .view-action::before {
-    animation-delay: 600ms;
+  :is(#projects .orbit-card, .vertical-timeline-element):nth-child(3n) .view-action {
+    --shine-delay: 600ms;
   }
 
   .hero-grid[data-visible="false"] > * {
