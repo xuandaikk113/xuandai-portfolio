@@ -10,10 +10,10 @@ const Certificates = () => {
 
   return (
     <>
-      <Reveal as="h2" className={styles.sectionHeadText}>Certificates.</Reveal>
+      <Reveal replay as="h2" className={styles.sectionHeadText}>Certificates.</Reveal>
       <div className="mt-[26px] grid gap-[18px] sm:grid-cols-2 lg:grid-cols-4">
         {certificates.map((certificate, index) => (
-          <Reveal as="article" data-scroll-step index={index} key={certificate.name} className="motion-card orbit-card flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-tertiary">
+          <Reveal replay as="article" data-scroll-step delay={(index + 1) * 0.2} key={certificate.name} className="motion-card orbit-card flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-tertiary">
             <img
               src={certificate.image}
               alt={`${certificate.name} certificate`}

@@ -10,7 +10,7 @@ const Works = () => {
 
   return (
     <>
-      <Reveal>
+      <Reveal replay>
         <h2 className={styles.sectionHeadText}>Projects.</h2>
         <p className="mt-3 text-base text-secondary">
           Selected work in enterprise Generative AI and industrial Computer Vision.
@@ -18,7 +18,7 @@ const Works = () => {
       </Reveal>
       <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
         {projects.map((item, index) => (
-          <Reveal as="article" data-scroll-step index={index} key={item.name} className="motion-card orbit-card flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-tertiary">
+          <Reveal as="article" data-scroll-step replay delay={(index % 3 + 1) * 0.18} key={item.name} className="motion-card orbit-card flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-tertiary">
             <div className="project-media">
               <div className="project-media-inset">
                 <img src={item.image} alt="" loading="lazy" decoding="async" />
