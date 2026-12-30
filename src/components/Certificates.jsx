@@ -14,20 +14,20 @@ const Certificates = () => {
       <div className="mt-8 grid gap-5 sm:grid-cols-2">
         {certificates.map((certificate, index) => (
           <Reveal as="article" data-scroll-step index={index} key={certificate.name} className="motion-card orbit-card flex flex-col rounded-2xl border border-white/10 bg-tertiary p-5 sm:p-6">
-            <h3 className="text-lg font-bold text-white">{certificate.name}</h3>
-            <p className="mt-1 text-sm text-secondary">{certificate.description}</p>
-            <div className="mt-auto pt-4">
-              <img
-                src={certificate.image}
-                alt={`${certificate.name} certificate`}
-                loading="lazy"
-                decoding="async"
-                className="certificate-media w-full rounded-xl bg-black-100 object-contain"
-              />
-              <div className="mt-3 flex flex-wrap items-center justify-center gap-3">
+            <img
+              src={certificate.image}
+              alt={`${certificate.name} certificate`}
+              loading="lazy"
+              decoding="async"
+              className="certificate-media w-full rounded-xl bg-black-100 object-contain"
+            />
+            <div className="flex flex-1 flex-col pt-4 lg:pt-0">
+              <h3 className="text-lg font-bold text-white">{certificate.name}</h3>
+              <p className="mt-1 text-sm text-secondary">{certificate.description}</p>
+              <div className="mt-auto flex flex-wrap items-center gap-3 pt-3">
                 <button
                   type="button"
-                  className="secondary-action text-sm"
+                  className="secondary-action px-3 text-sm"
                   aria-label={`View ${certificate.name} certificate`}
                   onClick={() => setSelected(certificate)}
                 >
@@ -41,7 +41,7 @@ const Certificates = () => {
                     aria-label={`Verify ${certificate.name} credential`}
                     className="contact-link inline-flex min-h-11 items-center text-sm"
                   >
-                    Verify credential
+                    Verify &#8599;
                   </a>
                 )}
               </div>

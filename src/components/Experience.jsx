@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useInView } from "framer-motion";
 import Reveal from "./Reveal";
 import PreviewDialog from "./PreviewDialog";
@@ -12,17 +12,11 @@ import {
 import { experiences } from "../constants";
 import "react-vertical-timeline-component/style.min.css";
 
-function ExperienceEntry({ experience, index, reducedMotion, onSelect }) {
-  const entry = useRef(null);
-  const attachEntry = useCallback((heading) => {
-    entry.current = heading?.closest(".vertical-timeline-element") ?? null;
-  }, []);
-  const entered = useInView(entry);
-
+function ExperienceEntry({ experience, index, onSelect }) {
   return (
     <VerticalTimelineElement
-      className={`vertical-timeline-element--work ${entered && !reducedMotion ? "timeline-entered" : ""}`}
-      style={{ "--timeline-delay": `${index * 80}ms` }}
+      className="vertical-timeline-element--work"
+      style={{ "--timeline-delay": `${index * 360}ms` }}
       contentStyle={{ background: "#1d1836", color: "#fff" }}
       contentArrowStyle={{ borderRight: "7px solid #232631" }}
       date={experience.date}
@@ -33,7 +27,7 @@ function ExperienceEntry({ experience, index, reducedMotion, onSelect }) {
         </div>
       }
     >
-      <h3 ref={attachEntry} className="text-xl font-bold text-white sm:text-2xl">{experience.title}</h3>
+      <h3 className="text-xl font-bold text-white sm:text-2xl">{experience.title}</h3>
       <p className="text-secondary" style={{ margin: "0.35rem 0 0" }}>{experience.company_name}</p>
       <button
         type="button"
@@ -48,20 +42,21 @@ function ExperienceEntry({ experience, index, reducedMotion, onSelect }) {
 }
 
 const Experience = () => {
+  const timeline = useRef(null);
+  const entered = useInView(timeline, { amount: 0.2 });
   const reducedMotion = useReducedMotion();
   const [selected, setSelected] = useState(null);
 
   return (
     <>
       <Reveal as="h2" className={styles.sectionHeadText}>Work Experience.</Reveal>
-      <div className="mt-5 sm:mt-8">
+      <div ref={timeline} className={`mt-5 sm:mt-8 ${entered && !reducedMotion ? "timeline-entered" : ""}`}>
         <VerticalTimeline animate={false}>
           {experiences.map((experience, index) => (
             <ExperienceEntry
               key={experience.company_name}
               experience={experience}
               index={index}
-              reducedMotion={reducedMotion}
               onSelect={setSelected}
             />
           ))}

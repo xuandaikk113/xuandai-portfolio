@@ -5,7 +5,7 @@ import Reveal from "./Reveal";
 
 const About = () => (
   <>
-    <Reveal>
+    <Reveal grouped>
       <h2 className={styles.sectionHeadText}>Overview.</h2>
       <p className="mt-4 max-w-3xl text-base leading-relaxed text-secondary">
         I design end-to-end AI and data pipelines, optimize model inference for
@@ -16,14 +16,13 @@ const About = () => (
       </p>
     </Reveal>
     <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
-      {services.map(({ title, icon }, index) => (
+      {services.map(({ title, icon }) => (
         <Reveal
           as="article"
           data-scroll-step
           fromLeft
-          replay
+          grouped
           key={title}
-          index={index}
           className="motion-card rounded-2xl border border-white/10 bg-tertiary p-4 sm:p-6"
         >
           <img src={icon} alt="" width="48" height="48" className="h-12 w-12 object-contain" />

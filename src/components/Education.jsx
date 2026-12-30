@@ -4,8 +4,8 @@ import Reveal from "./Reveal";
 
 const Education = () => (
   <>
-    <Reveal as="h2" className={styles.sectionHeadText}>Education.</Reveal>
-    <Reveal as="article" className="mt-8 rounded-2xl border border-white/10 bg-tertiary p-5 sm:p-7">
+    <Reveal grouped as="h2" className={styles.sectionHeadText}>Education.</Reveal>
+    <Reveal as="article" grouped fromLeft className="mt-8 rounded-2xl border border-white/10 bg-tertiary p-5 sm:p-7">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="text-xl font-semibold text-white">Danang University of Science and Technology</h3>
         <p className="text-sm text-secondary">Sep 2017 – Mar 2022</p>

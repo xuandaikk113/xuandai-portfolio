@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { motion } from "framer-motion";
 import { BrowserRouter } from "react-router-dom";
 import { useSectionScroll } from "./utils/sectionScroll";
 import {
@@ -25,10 +26,19 @@ const App = () => {
           <div className="bg-hero-pattern">
             <Hero />
           </div>
-          <div className="profile-screen">
+          <motion.div
+            className="profile-screen"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ amount: 0.2 }}
+            variants={{
+              hidden: {},
+              visible: { transition: { staggerChildren: 0.26 } },
+            }}
+          >
             <About />
             <Education />
-          </div>
+          </motion.div>
           <Experience />
           <Tech />
           <Works />

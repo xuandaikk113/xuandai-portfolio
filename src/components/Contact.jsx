@@ -69,7 +69,7 @@ const Contact = () => {
       )}
       <Reveal className="contact-details relative z-10 min-w-0 p-5 sm:p-8">
         <h2 className={styles.sectionHeadText}>Contact.</h2>
-        <dl className="mt-5 divide-y divide-white/10">
+        <dl className="mt-5 pl-3 sm:pl-6 divide-y divide-white/10">
           {contacts.map(({ label, value, href, text }) => (
             <div key={label} className="contact-row py-3">
               <dt className="text-sm text-secondary">{label}</dt>
