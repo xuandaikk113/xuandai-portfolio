@@ -13,7 +13,7 @@ const variants = {
     transition: {
       type: "tween",
       ease: "easeOut",
-      duration: fromLeft ? 0.68 : 0.58,
+      duration: fromLeft ? 0.54 : 0.58,
       ...(grouped ? {} : { delay }),
     },
   }),

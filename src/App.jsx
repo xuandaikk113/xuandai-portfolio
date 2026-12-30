@@ -33,7 +33,7 @@ const App = () => {
             viewport={{ amount: 0.2 }}
             variants={{
               hidden: {},
-              visible: { transition: { staggerChildren: 0.21 } },
+              visible: { transition: { staggerChildren: 0.16 } },
             }}
           >
             <About />
