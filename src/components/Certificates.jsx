@@ -11,23 +11,23 @@ const Certificates = () => {
   return (
     <>
       <Reveal as="h2" className={styles.sectionHeadText}>Certificates.</Reveal>
-      <div className="mt-8 grid gap-5 sm:grid-cols-2">
+      <div className="mt-[26px] grid gap-[18px] sm:grid-cols-2 lg:grid-cols-4">
         {certificates.map((certificate, index) => (
-          <Reveal as="article" data-scroll-step index={index} key={certificate.name} className="motion-card orbit-card flex flex-col rounded-2xl border border-white/10 bg-tertiary p-5 sm:p-6">
+          <Reveal as="article" data-scroll-step index={index} key={certificate.name} className="motion-card orbit-card flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-tertiary">
             <img
               src={certificate.image}
               alt={`${certificate.name} certificate`}
               loading="lazy"
               decoding="async"
-              className="certificate-media w-full rounded-xl bg-black-100 object-contain"
+              className="certificate-media w-full border-b border-white/10 bg-[#0d0a20] object-contain p-3.5"
             />
-            <div className="flex flex-1 flex-col pt-4 lg:pt-0">
-              <h3 className="text-lg font-bold text-white">{certificate.name}</h3>
-              <p className="mt-1 text-sm text-secondary">{certificate.description}</p>
-              <div className="mt-auto flex flex-wrap items-center gap-3 pt-3">
+            <div className="flex flex-1 flex-col px-3 pb-4 pt-5 xl:px-[17px]">
+              <h3 className="text-[17px] font-bold leading-[1.35] text-white">{certificate.name}</h3>
+              <p className="mt-1.5 text-sm text-secondary">{certificate.description}</p>
+              <div className="mt-auto flex flex-wrap items-center gap-2 pt-[25px] xl:gap-3">
                 <button
                   type="button"
-                  className="secondary-action px-3 text-sm"
+                  className="primary-action min-h-[38px] rounded-[10px] px-2 text-[13px] xl:px-3"
                   aria-label={`View ${certificate.name} certificate`}
                   onClick={() => setSelected(certificate)}
                 >
@@ -39,7 +39,7 @@ const Certificates = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Verify ${certificate.name} credential`}
-                    className="contact-link inline-flex min-h-11 items-center text-sm"
+                    className="contact-link inline-flex min-h-[38px] items-center text-[13px] no-underline hover:underline"
                   >
                     Verify &#8599;
                   </a>
