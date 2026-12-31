@@ -27,7 +27,7 @@ const Certificates = () => {
               <div className="mt-auto flex flex-wrap items-center gap-2 pt-[25px] xl:gap-3">
                 <button
                   type="button"
-                  className="primary-action view-action min-h-[38px] rounded-[10px] px-2 text-[13px] xl:px-3"
+                  className="primary-action view-action min-h-[38px] px-2 text-[13px] xl:px-3"
                   style={{ "--shine-delay": `${index * 300}ms` }}
                   aria-label={`View ${certificate.name} certificate`}
                   onClick={() => setSelected(certificate)}

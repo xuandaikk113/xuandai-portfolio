@@ -255,6 +255,16 @@ html {
     @apply bg-violet-300 text-primary hover:bg-violet-200;
   }
 
+  .view-action {
+    transition-property: background-color, box-shadow;
+  }
+
+  @media (hover: hover) {
+    .view-action:hover {
+      box-shadow: 0 0 16px rgb(167 139 250 / 35%);
+    }
+  }
+
   .secondary-action {
     @apply border border-white/20 text-white hover:border-violet-300/70 hover:bg-white/10;
   }
@@ -554,12 +564,8 @@ html {
     z-index: -1;
     pointer-events: none;
     background: linear-gradient(90deg, transparent, #fff4 32%, white, #fff4 68%, transparent);
-    opacity: 0.4;
-    animation: view-shine 4s ease-in-out var(--shine-delay, 0ms) infinite backwards;
-  }
-
-  .primary-action.view-action::before {
     opacity: 0.9;
+    animation: view-shine 4s ease-in-out var(--shine-delay, 0ms) infinite backwards;
   }
 
   :is(#projects .orbit-card, .vertical-timeline-element):nth-child(3n + 2) .view-action {
@@ -687,7 +693,7 @@ html {
     padding: clamp(12px, 2vh, 24px);
   }
 
-  #experience button.secondary-action {
+  #experience button.view-action {
     margin-top: 1vh;
   }
 
